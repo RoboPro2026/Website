@@ -6,11 +6,13 @@ import Image from "next/image";
 import { Entry, Tag, Asset } from "contentful";
 import { fetchContentful, fetchAllTags } from "@/lib/api";
 import { NewsEntry } from "@/types/cms";
+import SectionHeading from "@/components/ui/SectionHeading";
+import Reveal from "@/components/ui/Reveal";
 
 export default function NewsSection() {
   const [newsList, setNewsList] = useState<(Entry<NewsEntry> & { metadata: { tags: Tag[] } })[]>([]);
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-  
+
   useEffect(() => {
     async function getNews() {
       const [newsResponse, allTags] = await Promise.all([
@@ -30,7 +32,7 @@ export default function NewsSection() {
         const resolvedTags = item.metadata?.tags
           .map(tagLink => tagMap.get(tagLink.sys.id))
           .filter(Boolean) as Tag[];
-        
+
         return {
           ...item,
           metadata: { ...item.metadata, tags: resolvedTags }
@@ -44,54 +46,61 @@ export default function NewsSection() {
 
   if (!newsList.length) {
     return (
-      <section className="py-28 bg-stone-50" id="news">
-        <div className="section-container text-center">
-          <p>ニュース記事を読み込んでいます...</p>
+      <section className="py-20 md:py-28 border-t border-line" id="news">
+        <div className="max-w-6xl mx-auto px-5 md:px-8">
+          <SectionHeading no="04" en="NEWS" title="ニュース" className="mb-16" />
+          <p className="font-mono text-sm text-muted">ニュース記事を読み込んでいます...</p>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="py-28 bg-stone-50" id="news">
-      <div className="section-container">
-        <div className="text-center mb-16">
-          <h2 className="section-title text-stone-800">ニュース</h2>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {newsList.map((news) => (
-            <Link key={news.sys.id} href={`/news#id=${news.sys.id}`} className="group block">
-              <div className="bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1 h-full">
-                <div className="w-full h-48 relative">
-                    <Image 
-                    src={(news.fields.image as unknown as Asset)?.fields?.file?.url ? `https:${(news.fields.image as unknown as Asset).fields.file?.url}` : basePath + '/assets/home/hero.webp'}
-                    alt={String(news.fields.title)}
-                    fill
-                    className="object-cover" 
-                  />
-                  <div className="absolute top-3 right-3 flex gap-2">
-                    {news.metadata.tags.map((tag) => (
-                      <span key={tag.sys.id} className="bg-orange-500 text-white text-sm px-3 py-1 rounded-full shadow font-semibold">{(tag as unknown as Tag).name}</span>
-                    ))}
+    <section className="py-20 md:py-28 border-t border-line" id="news">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <Reveal>
+          <SectionHeading no="04" en="NEWS" title="ニュース" className="mb-16" />
+        </Reveal>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {newsList.map((news, i) => (
+            <Reveal key={news.sys.id} delay={i * 80}>
+              <Link href={`/news#id=${news.sys.id}`} className="group block h-full">
+                <article className="bg-white border border-line group-hover:border-ink transition-colors h-full flex flex-col">
+                  <div className="w-full h-48 relative border-b border-line">
+                    <Image
+                      src={(news.fields.image as unknown as Asset)?.fields?.file?.url ? `https:${(news.fields.image as unknown as Asset).fields.file?.url}` : basePath + '/assets/home/hero.webp'}
+                      alt={String(news.fields.title)}
+                      fill
+                      className="object-cover"
+                    />
+                    <div className="absolute top-3 left-3 flex gap-2">
+                      {news.metadata.tags.map((tag) => (
+                        <span key={tag.sys.id} className="bg-accent text-white font-mono text-xs tracking-wider px-2.5 py-1">{(tag as unknown as Tag).name}</span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <div className="p-6">
-                  <p className="text-sm text-stone-500 mb-2">{new Date(String(news.fields.date)).toLocaleDateString('ja-JP')}</p>
-                  <h3 className="text-xl font-bold text-stone-800 mb-4 line-clamp-2 leading-tight">{String(news.fields.title)}</h3>
-                  <span className="text-orange-500 font-semibold group-hover:underline">
-                    続きを読む
-                  </span>
-                </div>
-              </div>
-            </Link>
+                  <div className="p-6 flex flex-col flex-grow">
+                    <p className="font-mono text-xs text-muted mb-3">{new Date(String(news.fields.date)).toLocaleDateString('ja-JP')}</p>
+                    <h3 className="text-lg font-bold text-ink mb-6 line-clamp-2 leading-snug flex-grow">{String(news.fields.title)}</h3>
+                    <span className="inline-flex items-center gap-2 font-bold text-sm text-ink group-hover:text-accent transition-colors">
+                      続きを読む
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                    </span>
+                  </div>
+                </article>
+              </Link>
+            </Reveal>
           ))}
         </div>
-        <div className="text-center mt-16">
-          <Link href="/news" className="contact-button">
-            ニュース一覧へ
-          </Link>
+        <div className="mt-14">
+          <Reveal>
+            <Link href="/news" className="inline-flex items-center gap-3 border border-ink text-ink px-8 py-4 font-bold hover:bg-ink hover:text-white transition-colors">
+              ニュース一覧へ
+              <span aria-hidden="true">→</span>
+            </Link>
+          </Reveal>
         </div>
       </div>
     </section>
   );
-} 
+}

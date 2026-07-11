@@ -69,8 +69,8 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(0.5px);
+  background: rgba(0, 0, 0, 0.66);
+  backdrop-filter: blur(1.5px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -183,4 +183,39 @@ body {
 
 .contentful-rich-text em {
   @apply italic;
+}
+
+/* Supporters marquee */
+/* ホームのサポーターロゴが横にゆっくり流れる無限ループ */
+.supporters-marquee {
+  display: flex;
+  width: max-content;
+  animation: supporters-scroll 45s linear infinite;
+}
+
+/* hover で一時停止 */
+.supporters-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 左右端をフェードさせるマスク */
+.supporters-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@keyframes supporters-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 動きを抑える設定では停止する */
+@media (prefers-reduced-motion: reduce) {
+  .supporters-marquee {
+    animation: none;
+  }
 }

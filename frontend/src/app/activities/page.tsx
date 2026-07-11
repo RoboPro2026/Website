@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import SectionHeading from '@/components/ui/SectionHeading';
+import Reveal from '@/components/ui/Reveal';
 
 const faqs = [
   {
@@ -25,6 +27,10 @@ const faqs = [
     answer: "はい、見学は随時受け付けています！事前にSNSのDMやメールでご連絡いただければ、活動場所への案内や詳しい説明が可能です。飛び入りも歓迎ですが、活動していない時間帯もあるため事前連絡をおすすめします。"
   }
 ];
+
+// 装飾用の英字モノラベル（データ配列とは独立に管理）
+const contestLabels = ['NHK ROBOCON', 'ABU ROBOCON'];
+const teamLabels = ['MECHANICAL', 'CIRCUIT', 'CONTROL', 'MANAGEMENT'];
 
 export default function ActivitiesPage() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -85,131 +91,143 @@ export default function ActivitiesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-800">
-      <main className="fade-in">
+    <div className="min-h-screen bg-paper text-ink">
+      <main>
 
-        <div className="max-w-5xl mx-auto py-24 px-4 md:px-8 lg:px-16">
-          <header className="text-center mb-20 pt-10">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-4">
-              Activities
-              <span className="block text-lg font-normal text-orange-600 mt-2 tracking-normal">活動内容</span>
-            </h1>
-            <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-               私たちの活動のフィールドは、ロボットコンテストだけではありません。<br/>
-               技術を研鑽し、地域と繋がり、未来を創造する様々な活動を行っています。
-            </p>
-          </header>
-        </div>
+        {/* ページヘッダー */}
+        <header className="pt-36 pb-14 md:pt-44 md:pb-20 border-b border-line">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">Activities</p>
+              <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-ink">活動内容</h1>
+              <p className="mt-6 text-lg text-muted max-w-2xl leading-relaxed">
+                私たちの活動のフィールドは、ロボットコンテストだけではありません。<br/>
+                技術を研鑽し、地域と繋がり、未来を創造する様々な活動を行っています。
+              </p>
+            </Reveal>
+          </div>
+        </header>
 
-        {/* --- Full-width Dynamic Sections --- */}
-        <section className="relative w-full h-[70vh] overflow-hidden bg-gray-900">
+        {/* --- 全幅スライドショーセクション --- */}
+        <section className="relative w-full h-[70vh] overflow-hidden bg-ink">
           <div className="sliding-background">
             {[...challengeImages, ...challengeImages].map((src, index) => (
               <div key={index} className="slide-image" style={{ backgroundImage: `url(${src})` }} />
             ))}
           </div>
           <div className="content-overlay">
-            <div className="max-w-3xl text-center">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">大会への挑戦</h2>
-              <p className="text-lg md:text-xl leading-relaxed">
+            <div className="w-full max-w-6xl px-5 md:px-8 text-left">
+              <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">Competition</p>
+              <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">大会への挑戦</h2>
+              <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed text-white/80">
                 私たちの活動の中核は、NHK学生ロボコンと、その先にあるABUアジア・太平洋ロボットコンテストでの優勝です。毎年変わる競技課題に対し、アイデアと技術力で挑戦しています。
               </p>
             </div>
           </div>
         </section>
 
-        <section className="relative w-full h-[70vh] overflow-hidden bg-gray-900">
+        <section className="relative w-full h-[70vh] overflow-hidden bg-ink">
           <div className="sliding-background-reverse">
             {[...communityImages, ...communityImages].map((src, index) => (
               <div key={index} className="slide-image" style={{ backgroundImage: `url(${src})` }} />
             ))}
           </div>
           <div className="content-overlay">
-            <div className="max-w-4xl text-center">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">地域との繋がり</h2>
-              <p className="text-lg md:text-xl leading-relaxed">
+            <div className="w-full max-w-6xl px-5 md:px-8 text-left">
+              <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">Community</p>
+              <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">地域との繋がり</h2>
+              <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed text-white/80">
                 私たちは、ものづくりの楽しさを地域社会と分かち合う活動にも力を入れています。地元の企業との交流会を通じて技術的な知見を深めたり、幼稚園の卒園行事に参加して、子どもたちにロボットに触れる機会を提供したりしています。
               </p>
             </div>
           </div>
         </section>
 
-        <div className="py-24 bg-stone-50">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900">
-              目標とする大会
-            </h2>
-            {contests.map((contest, index) => (
-              <div key={contest.name} className={`flex flex-col gap-12 items-center ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-                <div className="md:w-1/2">
-                  <Image src={contest.imageUrl} alt={contest.alt} width={500} height={300} className="rounded-2xl shadow-xl object-cover w-full h-64 md:h-80" />
-                </div>
-                <div className="md:w-1/2">
-                  <h3 className="text-3xl font-bold text-gray-900 mb-6 pb-2 border-b-4 border-orange-500 inline-block">{contest.name}</h3>
-                  <p className="text-lg leading-relaxed text-gray-600">{contest.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <section id="teams" className="mb-24">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-900">
-              各班の紹介
-            </h2>
-            <div className="space-y-24">
-              {teams.map((team, index) => (
-                <div key={team.name} className={`flex flex-col gap-10 ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-                  <div className="md:w-1/2">
-                    <Image src={team.imageUrl} alt={team.name} width={500} height={350} className="rounded-2xl shadow-xl object-cover h-64 md:h-80 w-full" />
-                  </div>
-                  <div className="md:w-1/2 flex flex-col justify-center">
-                    <h3 className="text-3xl font-bold text-orange-600 mb-6">{team.name}</h3>
-                    <p className="text-lg leading-relaxed text-gray-600">{team.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        </main>
-
-        {/* FAQ セクション */}
-        <section id="faq" className="py-24 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">FAQ</h2>
-              <p className="text-gray-600">よくある質問</p>
-            </div>
-            
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
-                <div key={index} className="bg-stone-50 rounded-xl border border-stone-200 overflow-hidden hover:shadow-md transition-shadow">
-                  <button
-                    onClick={() => toggleFaq(index)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none"
-                  >
-                    <span className="text-lg font-bold text-gray-900 pr-8">Q. {faq.question}</span>
-                    <span className={`flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white border border-stone-200 text-orange-600 transition-transform duration-300 ${openFaqIndex === index ? 'rotate-180 bg-orange-50 border-orange-200' : ''}`}>
-                      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M2 4l4 4 4-4" />
-                      </svg>
-                    </span>
-                  </button>
-                  <div className={`transition-all duration-300 ease-in-out ${openFaqIndex === index ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
-                    <div className="px-6 pb-6 pt-0 text-gray-600 leading-relaxed mt-2">
-                      <div className="flex gap-3">
-                        <span className="font-bold text-orange-600 flex-shrink-0">A.</span>
-                        <span>{faq.answer}</span>
-                      </div>
+        {/* 目標とする大会 */}
+        <section className="py-20 md:py-28">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <SectionHeading no="01" en="TARGET COMPETITIONS" title="目標とする大会" />
+            </Reveal>
+            <div className="mt-16 space-y-20 md:space-y-24">
+              {contests.map((contest, index) => (
+                <Reveal key={contest.name} delay={80}>
+                  <div className={`flex flex-col gap-10 md:gap-14 items-center ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+                    <div className="md:w-1/2">
+                      <Image src={contest.imageUrl} alt={contest.alt} width={500} height={300} className="border border-line object-cover w-full h-64 md:h-80" />
+                    </div>
+                    <div className="md:w-1/2">
+                      <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">{contestLabels[index]}</p>
+                      <h3 className="mt-3 text-3xl font-bold tracking-tight text-ink pb-4 border-b border-line">{contest.name}</h3>
+                      <p className="mt-6 text-lg leading-relaxed text-muted">{contest.description}</p>
                     </div>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
-        
+
+        {/* 各班の紹介 */}
+        <section id="teams" className="py-20 md:py-28 border-t border-line">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <SectionHeading no="02" en="OUR TEAMS" title="各班の紹介" />
+            </Reveal>
+            <div className="mt-16 space-y-20 md:space-y-24">
+              {teams.map((team, index) => (
+                <Reveal key={team.name} delay={80}>
+                  <div className={`flex flex-col gap-10 md:gap-14 ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+                    <div className="md:w-1/2">
+                      <Image src={team.imageUrl} alt={team.name} width={500} height={350} className="border border-line object-cover h-64 md:h-80 w-full" />
+                    </div>
+                    <div className="md:w-1/2 flex flex-col justify-center">
+                      <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">{teamLabels[index]}</p>
+                      <h3 className="mt-3 text-3xl font-bold tracking-tight text-ink">{team.name}</h3>
+                      <p className="mt-6 text-lg leading-relaxed text-muted">{team.description}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ セクション */}
+        <section id="faq" className="py-20 md:py-28 border-t border-line">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <SectionHeading no="03" en="FAQ" title="よくある質問" />
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="mt-12 border-y border-line divide-y divide-line">
+                {faqs.map((faq, index) => (
+                  <div key={index} className="hover:bg-white transition-colors">
+                    <button
+                      onClick={() => toggleFaq(index)}
+                      className="w-full px-3 md:px-4 py-6 text-left flex items-center justify-between gap-6 focus:outline-none"
+                      aria-expanded={openFaqIndex === index}
+                    >
+                      <span className="text-lg font-bold text-ink">Q. {faq.question}</span>
+                      <span className="flex-shrink-0 font-mono text-xl text-accent" aria-hidden="true">
+                        {openFaqIndex === index ? '−' : '+'}
+                      </span>
+                    </button>
+                    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaqIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+                      <div className="px-3 md:px-4 pb-6 text-muted leading-relaxed">
+                        <div className="flex gap-3">
+                          <span className="font-bold text-accent flex-shrink-0">A.</span>
+                          <span>{faq.answer}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
       </main>
     </div>
   );
