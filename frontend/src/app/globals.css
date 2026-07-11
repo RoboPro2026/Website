@@ -1,295 +1,34 @@
 @import "tailwindcss";
 
-/* Speedy-Rightフォントの定義 */
-@font-face {
-  font-family: 'Speedy-Right';
-  src: url('/fonts/Speedy-Right.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+/* ============================================================
+   デザイントークン（"ENGINEERED" — 設計図と鉄の美学）
+   ============================================================ */
+
+@theme {
+  /* カラー */
+  --color-ink: #101114;    /* 基調ダーク */
+  --color-paper: #f6f6f3;  /* ページ背景 */
+  --color-line: #deded8;   /* 罫線 */
+  --color-accent: #ff4d00; /* セーフティオレンジ（唯一のアクセント） */
+  --color-muted: #62636a;  /* 補助テキスト */
 }
 
-/* 装甲明朝フォントの定義 */
-@font-face {
-  font-family: 'SokoMincho';
-  src: url('/fonts/SokoMincho.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* フォント（next/font の CSS 変数は body に付与されるため inline で参照） */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-speedy: 'Speedy-Right', sans-serif;
-  --font-soko: 'SokoMincho', serif;
+  --font-sans: var(--font-noto-sans-jp), sans-serif;
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* next/font の変数は body に付くため、基本フォントはここで確定させる */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-noto-sans-jp), sans-serif;
 }
 
-/* Speedy-Rightフォントのユーティリティクラス */
-.font-speedy {
-  font-family: 'Speedy-Right', sans-serif;
-}
+/* ============================================================
+   共通アニメーション
+   ============================================================ */
 
-/* 装甲明朝フォントのユーティリティクラス */
-.font-soko {
-  font-family: 'SokoMincho', serif;
-}
-
-/* Header Styles */
-.header {
-  @apply bg-white/80 backdrop-blur-sm border-b border-stone-200 sticky top-0 z-50;
-}
-
-.header-container {
-  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-}
-
-.header-content {
-  @apply flex justify-between items-center h-20;
-}
-
-.header-title {
-  @apply text-2xl font-bold text-orange-600;
-}
-
-.nav-menu {
-  @apply hidden md:flex space-x-10;
-}
-
-.nav-link {
-  @apply text-stone-600 hover:text-orange-500 transition-colors font-medium;
-}
-
-/* Hero Section */
-.hero-section {
-  @apply relative w-full h-screen min-h-[400px] flex items-center justify-center overflow-hidden;
-}
-
-.hero-bg {
-  @apply pointer-events-none absolute top-0 left-0 w-full h-full z-0;
-}
-
-.hero-overlay {
-  @apply absolute inset-0 bg-gradient-to-t from-white to-transparent to-[40%];
-}
-
-.hero-content {
-  @apply relative z-10 flex flex-col items-center justify-center w-full h-full;
-}
-
-.hero-title {
-  @apply text-5xl md:text-7xl font-soko font-bold text-white drop-shadow-lg text-center leading-tight;
-}
-
-.hero-scroll {
-  @apply absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center z-10;
-}
-
-.scroll-text {
-  @apply text-stone-700 text-sm mb-1 tracking-widest;
-}
-
-.scroll-icon {
-  @apply text-stone-700 animate-bounce;
-}
-
-/* Common Section Styles */
-.section-container {
-  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-}
-
-.section-title {
-  @apply text-4xl font-bold mb-6 text-stone-800;
-}
-
-.section-subtitle {
-  @apply text-lg max-w-4xl mx-auto leading-relaxed text-stone-600;
-}
-
-/* About Section */
-.about-section {
-  @apply py-28 bg-white;
-}
-
-.about-subtitle {
-  @apply text-stone-600;
-}
-
-.about-card {
-  @apply relative overflow-hidden rounded-lg shadow-lg h-64 md:h-80;
-}
-
-.about-icon {
-  @apply w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6;
-}
-
-.about-icon-text {
-  @apply text-3xl text-stone-500;
-}
-
-.about-card-title {
-  @apply text-xl font-semibold mb-4 text-stone-800;
-}
-
-.about-card-text {
-  @apply text-stone-600 leading-relaxed;
-}
-
-/* Activities Section */
-.activities-section {
-  @apply hidden;
-}
-
-.activities-subtitle {
-  @apply text-stone-600;
-}
-
-.activity-card {
-  @apply bg-orange-50 p-10 rounded-lg border border-orange-100;
-}
-
-.activity-title {
-  @apply text-2xl font-semibold mb-6 text-stone-800;
-}
-
-.activity-text {
-  @apply text-stone-600 mb-6 leading-relaxed;
-}
-
-.activity-list {
-  @apply space-y-3 text-stone-600;
-}
-
-.activity-item {
-  @apply flex items-start;
-}
-
-.activity-bullet {
-  @apply text-orange-500 mr-3 mt-1 text-sm;
-}
-
-/* Members Section */
-.members-section {
-  @apply py-28 bg-white;
-}
-
-.members-subtitle {
-  @apply text-stone-600;
-}
-
-/* Sponsor Section */
-.sponsor-section {
-  @apply py-28 bg-stone-50;
-}
-
-.sponsor-subtitle {
-  @apply text-stone-600;
-}
-
-.sponsor-grid {
-  @apply flex flex-wrap justify-center items-center gap-x-16 gap-y-10;
-}
-
-.sponsor-logo {
-  @apply h-16 object-contain transition-all duration-300 hover:scale-110;
-}
-
-/* Contact Section */
-.contact-section {
-  @apply py-28 bg-white;
-}
-
-.contact-container {
-  @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center;
-}
-
-.contact-subtitle {
-  @apply text-stone-600;
-}
-
-.contact-card {
-  @apply text-left bg-orange-50 p-8 rounded-lg border border-orange-100;
-}
-
-.contact-card-title {
-  @apply text-xl font-semibold mb-6 text-stone-800;
-}
-
-.contact-info {
-  @apply space-y-2 text-stone-600;
-}
-
-.contact-button {
-  @apply bg-orange-500 text-white px-10 py-3 rounded-md hover:bg-orange-600 transition-all duration-300 font-semibold text-base shadow-sm;
-}
-
-/* Footer Styles */
-.footer {
-  @apply bg-stone-800 text-white py-16;
-}
-
-.footer-title {
-  @apply text-xl font-bold mb-4 text-stone-100;
-}
-
-.footer-text {
-  @apply text-stone-300 mb-8;
-}
-
-.footer-divider {
-  @apply border-t border-stone-700 pt-8;
-}
-
-.footer-copyright {
-  @apply text-stone-400 text-sm;
-}
-
-/* Loading Screen */
-.loading-screen {
-  @apply fixed inset-0 bg-white z-[9999] flex items-center justify-center;
-}
-
-.loading-logo-container {
-  @apply relative w-32 h-32 md:w-48 md:h-48;
-}
-
-.loading-overlay {
-  @apply absolute inset-0 bg-black transition-opacity duration-300;
-}
-
-.loading-progress-bar {
-  @apply mt-8 w-64 h-1 bg-stone-200 rounded-full overflow-hidden;
-}
-
-.loading-progress-fill {
-  @apply h-full bg-orange-500 transition-all duration-300 ease-out;
-}
-
-.loading-text {
-  @apply mt-4 text-center text-stone-600 font-medium;
-}
-
-/* Animations */
 .fade-in {
   animation: fadeIn 0.8s ease-out;
 }
@@ -305,39 +44,25 @@ body {
   }
 }
 
-/* New Footer Styles */
-.new-footer {
-  background-color: #0d244f; /* A deep blue color */
-  color: #a0aec0; /* A light gray color for text */
-  padding: 64px 24px;
+.animate-fadeIn {
+  animation: fadeInScale 0.3s ease-out;
 }
 
-.new-footer-container {
-  max-width: 1280px;
-  margin: 0 auto;
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.new-footer-heading {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 1.5rem;
-  border-left: 3px solid #f97316; /* Orange accent */
-  padding-left: 12px;
-}
+/* ============================================================
+   スライド背景（activities ページで使用）
+   ============================================================ */
 
-.new-footer-link {
-  color: #a0aec0;
-  transition: color 0.2s;
-  text-decoration: none;
-}
-
-.new-footer-link:hover {
-  color: #ffffff;
-  text-decoration: underline;
-}
-
-/* Dynamic Content Section Styles */
 .content-overlay {
   position: absolute;
   top: 0;
@@ -400,7 +125,10 @@ body {
   }
 }
 
-/* Contentful Rich Text Styles */
+/* ============================================================
+   Contentful Rich Text（news ページで使用）
+   ============================================================ */
+
 .contentful-rich-text h1 {
   @apply text-3xl font-bold text-gray-900 mb-6 mt-8;
 }
@@ -455,23 +183,4 @@ body {
 
 .contentful-rich-text em {
   @apply italic;
-}
-
-.wave-divider {
-  @apply hidden;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.3s ease-out;
 }
