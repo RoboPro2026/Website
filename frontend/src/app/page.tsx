@@ -10,7 +10,7 @@ import { activeSupporters, type Supporter } from "@/lib/sponsors";
 
 // 読み込む画像のリスト
 const imageUrls = [
-  'hero.png',
+  'hero.webp',
   'denshi.png',
   'robocon2024.jpg',
   'welcome.jpg',
@@ -77,12 +77,12 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 fade-in selection:bg-orange-200">
+    <div className="min-h-screen bg-stone-50 selection:bg-orange-200">
       {/* ヒーローセクション */}
       <section className="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src={basePath + "/assets/home/hero.png"}
+            src={basePath + "/assets/home/hero.webp"}
             alt="サークル活動の様子"
             fill
             className="object-cover w-full h-full"

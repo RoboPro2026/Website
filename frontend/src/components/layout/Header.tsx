@@ -46,6 +46,7 @@ export default function Header() {
     { href: "/about", label: "団体概要" },
     { href: "/activities", label: "活動内容" },
     { href: "/news", label: "ニュース" },
+    { href: "/recruit", label: "新入生へ" },
     { href: "/sponsorship", label: "ご支援" },
   ];
 

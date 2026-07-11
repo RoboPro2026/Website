@@ -127,7 +127,7 @@ export default function NewsListPage() {
   // 記事詳細表示
   if (selectedArticle) {
     const { title, context, content, date, image } = selectedArticle.fields;
-    const imageUrl = (image as unknown as Asset)?.fields?.file?.url ? `https:${(image as unknown as Asset).fields.file?.url}` : basePath + '/assets/home/hero.png';
+    const imageUrl = (image as unknown as Asset)?.fields?.file?.url ? `https:${(image as unknown as Asset).fields.file?.url}` : basePath + '/assets/home/hero.webp';
     const tags = selectedArticle.metadata?.tags || [];
 
     return (
@@ -234,7 +234,7 @@ export default function NewsListPage() {
                 <div className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 overflow-hidden h-full flex flex-col group-hover:-translate-y-1">
                   <div className="w-full h-56 relative overflow-hidden">
                       <Image 
-                      src={(news.fields.image as unknown as Asset)?.fields?.file?.url ? `https:${(news.fields.image as unknown as Asset).fields.file?.url}` : basePath + '/assets/home/hero.png'}
+                      src={(news.fields.image as unknown as Asset)?.fields?.file?.url ? `https:${(news.fields.image as unknown as Asset).fields.file?.url}` : basePath + '/assets/home/hero.webp'}
                       alt={String(news.fields.title)} 
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-110" 

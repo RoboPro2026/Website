@@ -46,7 +46,7 @@ export default function ActivitiesPage() {
     {
       name: '機械班',
       description: 'ロボットの"身体"を作るエキスパート。3DCADによる設計から、工作機械を駆使した部品製作まで、アイデアを物理的な形にする役割を担います。',
-      imageUrl: basePath + "/assets/home/hero.png"
+      imageUrl: basePath + "/assets/home/hero.webp"
     },
     {
       name: '回路班',
