@@ -7,14 +7,14 @@ import { fetchContentful, fetchAllTags } from '@/lib/api';
 import { Entry, Tag, EntrySkeletonType } from 'contentful';
 
 const SocialIcon = ({ href, children }: { href: string, children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white transition-colors">
+  <a href={href} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors">
     {children}
   </a>
 );
 
 // フッター見出し（mono の小ラベル）
 const FooterHeading = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="font-mono text-xs uppercase tracking-[0.25em] text-white/40 mb-5">
+  <h3 className="font-mono text-xs uppercase tracking-[0.25em] text-white/60 mb-5">
     {children}
   </h3>
 );
@@ -91,7 +91,7 @@ export default function Footer() {
               <ul className="space-y-3">
                 <li><Link href="/about" className={footerLinkClass}>団体概要</Link></li>
                 <li><Link href="/activities" className={footerLinkClass}>活動内容</Link></li>
-                <li><Link href="/about#recruitment" className={footerLinkClass}>メンバー募集</Link></li>
+                <li><Link href="/recruit" className={footerLinkClass}>メンバー募集</Link></li>
               </ul>
             </div>
 
@@ -123,7 +123,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 pt-6 border-t border-white/10 text-center">
-          <p className="font-mono text-xs text-white/40">&copy; {new Date().getFullYear()} 長岡技科大ロボコンプロジェクト. All rights reserved.</p>
+          <p className="font-mono text-xs text-white/60">&copy; {new Date().getFullYear()} 長岡技科大ロボコンプロジェクト. All rights reserved.</p>
         </div>
       </div>
     </footer>

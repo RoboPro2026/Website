@@ -5,26 +5,41 @@ import Image from "next/image";
 
 interface LoadingScreenProps {
   progress: number;
+  /**
+   * オーバーレイ制御用。true で 0.5s のフェードアウト（visibility は遅延で hidden）。
+   * 未指定（undefined）の場合は従来どおり progress 完了後に自動で非表示になる。
+   */
+  hiding?: boolean;
 }
 
-export default function LoadingScreen({ progress }: LoadingScreenProps) {
+export default function LoadingScreen({ progress, hiding }: LoadingScreenProps) {
   const [isVisible, setIsVisible] = useState(true);
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
+  // hiding が渡されている場合は親がフェードアウトを制御する（オーバーレイモード）
+  const isControlled = hiding !== undefined;
+
   useEffect(() => {
+    if (isControlled) return;
     if (progress >= 100) {
-      // ロード完了後、少し待ってから非表示にする
+      // ロード完了後、少し待ってから非表示にする（従来挙動）
       const timer = setTimeout(() => {
         setIsVisible(false);
       }, 1000);
       return () => clearTimeout(timer);
     }
-  }, [progress]);
+  }, [progress, isControlled]);
 
-  if (!isVisible) return null;
+  if (!isControlled && !isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-ink flex items-center justify-center">
+    <div
+      className={`fixed inset-0 z-[9999] bg-ink flex items-center justify-center transition-[opacity,visibility] duration-500 ${
+        hiding
+          ? 'opacity-0 invisible pointer-events-none [transition-delay:0s,0.5s]'
+          : 'opacity-100 visible'
+      }`}
+    >
       <div className="flex w-64 md:w-80 flex-col items-center fade-in">
         {/* ロゴ */}
         <div className="relative w-40 h-24 md:w-56 md:h-32">

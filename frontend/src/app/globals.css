@@ -60,6 +60,129 @@ body {
 }
 
 /* ============================================================
+   設計図ユーティリティ（"ENGINEERED" 共通装飾）
+   ============================================================ */
+
+/* 検査図フレーム: 左上・右下に 1px の L 字コーナーマークを描く。
+   写真や図版のラッパーに付与する（position: relative を内包） */
+.spec-frame,
+.spec-frame-light {
+  --spec-frame-color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  position: relative;
+}
+
+/* ダーク背景・写真上ではこちら（白ベース） */
+.spec-frame-light {
+  --spec-frame-color: rgb(255 255 255 / 0.5);
+}
+
+.spec-frame::before,
+.spec-frame::after,
+.spec-frame-light::before,
+.spec-frame-light::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spec-frame::before,
+.spec-frame-light::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid var(--spec-frame-color);
+  border-left: 1px solid var(--spec-frame-color);
+}
+
+.spec-frame::after,
+.spec-frame-light::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid var(--spec-frame-color);
+  border-right: 1px solid var(--spec-frame-color);
+}
+
+/* 設計図グリッド: 24px の細罫 + 96px の太罫の二重グリッド。
+   ダークパネル（bg-ink 系）専用。.cta-panel にも同じ背景を重ねる */
+.blueprint-grid,
+.cta-panel {
+  background-image:
+    repeating-linear-gradient(to right, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to right, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 96px);
+}
+
+/* ダーク CTA 用パネル: 白 15% の枠線 + blueprint-grid + 上端 2px のアクセント線。
+   フッター（bg-ink）との同化を防ぐ */
+.cta-panel {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.cta-panel::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+/* ホバーワイヤー: 下端にアクセント 1px 線が左から伸びる。
+   hover はポインタ環境限定、focus-visible は全環境で発火 */
+.hover-wire {
+  position: relative;
+}
+
+.hover-wire::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-out;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-wire:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.hover-wire:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* キーボードフォーカスが内部のリンク等にある場合も発火させる */
+.hover-wire:has(:focus-visible)::after {
+  transform: scaleX(1);
+}
+
+/* 縦レール線: タイムライン等の 1px 縦線。
+   祖先の Reveal（data-revealed="true"）に連動して上から伸びる */
+.wire-v {
+  width: 1px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.8s ease-out;
+}
+
+[data-revealed="true"] .wire-v {
+  transform: scaleY(1);
+}
+
+/* ============================================================
    スライド背景（activities ページで使用）
    ============================================================ */
 
@@ -130,31 +253,31 @@ body {
    ============================================================ */
 
 .contentful-rich-text h1 {
-  @apply text-3xl font-bold text-gray-900 mb-6 mt-8;
+  @apply text-3xl font-bold text-ink mb-6 mt-8;
 }
 
 .contentful-rich-text h2 {
-  @apply text-2xl font-bold text-gray-900 mb-4 mt-6;
+  @apply text-2xl font-bold text-ink mb-4 mt-6;
 }
 
 .contentful-rich-text h3 {
-  @apply text-xl font-semibold text-gray-900 mb-3 mt-5;
+  @apply text-xl font-semibold text-ink mb-3 mt-5;
 }
 
 .contentful-rich-text h4 {
-  @apply text-lg font-semibold text-gray-900 mb-2 mt-4;
+  @apply text-lg font-semibold text-ink mb-2 mt-4;
 }
 
 .contentful-rich-text p {
-  @apply text-gray-700 mb-4 leading-relaxed;
+  @apply text-ink/80 mb-4 leading-relaxed;
 }
 
 .contentful-rich-text ul {
-  @apply list-disc pl-6 mb-4 text-gray-700;
+  @apply list-disc pl-6 mb-4 text-ink/80;
 }
 
 .contentful-rich-text ol {
-  @apply list-decimal pl-6 mb-4 text-gray-700;
+  @apply list-decimal pl-6 mb-4 text-ink/80;
 }
 
 .contentful-rich-text li {
@@ -162,23 +285,23 @@ body {
 }
 
 .contentful-rich-text a {
-  @apply text-orange-600 hover:text-orange-700 underline;
+  @apply text-accent hover:text-ink underline;
 }
 
 .contentful-rich-text blockquote {
-  @apply border-l-4 border-orange-500 pl-4 italic text-gray-600 my-4;
+  @apply border-l border-accent pl-4 italic text-muted my-4;
 }
 
 .contentful-rich-text code {
-  @apply bg-gray-100 px-2 py-1 rounded text-sm font-mono;
+  @apply bg-paper px-2 py-1 text-sm font-mono;
 }
 
 .contentful-rich-text pre {
-  @apply bg-gray-100 p-4 rounded-lg overflow-x-auto mb-4;
+  @apply bg-paper border border-line p-4 overflow-x-auto mb-4;
 }
 
 .contentful-rich-text strong {
-  @apply font-bold text-gray-900;
+  @apply font-bold text-ink;
 }
 
 .contentful-rich-text em {
@@ -213,9 +336,21 @@ body {
   }
 }
 
-/* 動きを抑える設定では停止する */
+/* ============================================================
+   prefers-reduced-motion: reduce の一括対応
+   ============================================================ */
+
 @media (prefers-reduced-motion: reduce) {
+  /* 無限ループ系アニメーションを停止 */
+  .sliding-background,
+  .sliding-background-reverse,
   .supporters-marquee {
     animation: none;
+  }
+
+  /* 装飾線のアニメーションを無効化（状態変化は即時反映される） */
+  .hover-wire::after,
+  .wire-v {
+    transition: none;
   }
 }

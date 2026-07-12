@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -8,22 +8,48 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHomePage, setIsHomePage] = useState(false);
+  const [currentPath, setCurrentPath] = useState('');
+  const progressRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = 0;
+
+    // スクロール状態と読了プログレスをまとめて更新（rAF で間引く）
+    const update = () => {
+      rafId = 0;
       setIsScrolled(window.scrollY > 50);
+
+      const el = progressRef.current;
+      if (el) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+        el.style.transform = `scaleX(${ratio})`;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    const handleScroll = () => {
+      if (rafId === 0) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    update(); // 初期位置を反映
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== 0) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
-    // クライアントサイドでパスを判定
+    // クライアントサイドでパスを判定（basePath / 静的エクスポートの .html・末尾スラッシュを吸収）
     const path = window.location.pathname;
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-    const currentPath = path.replace(basePath, '');
-    setIsHomePage(currentPath === '/' || currentPath === '');
+    const normalized =
+      path.replace(basePath, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    setCurrentPath(normalized);
+    setIsHomePage(normalized === '/');
   }, [pathname]);
 
   useEffect(() => {
@@ -42,6 +68,16 @@ export default function Header() {
     };
   }, [isMenuOpen]);
 
+  // Escape キーでモバイルメニューを閉じる
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
+
   const navLinks = [
     { href: "/about", label: "団体概要" },
     { href: "/activities", label: "活動内容" },
@@ -49,6 +85,10 @@ export default function Header() {
     { href: "/recruit", label: "新入生へ" },
     { href: "/sponsorship", label: "ご支援" },
   ];
+
+  // 現在地判定（配下ページも含める）
+  const isActiveLink = (href: string) =>
+    currentPath === href || currentPath.startsWith(`${href}/`);
 
   // 透明ヘッダー（ホーム最上部）か白背景か
   const isSolid = isScrolled || isMenuOpen || !isHomePage;
@@ -62,7 +102,7 @@ export default function Header() {
           : 'bg-transparent border-transparent py-5'
       }`}
     >
-      <div className="container mx-auto px-4 md:px-8">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div className="flex items-center justify-between">
           <Link href="/" className="z-50 relative">
             <h1 className={`text-lg md:text-xl font-bold tracking-tight transition-colors duration-300 ${
@@ -78,11 +118,19 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-[13px] font-medium tracking-wide transition-colors hover:text-accent ${
+                aria-current={isActiveLink(link.href) ? 'page' : undefined}
+                className={`relative text-[13px] font-medium tracking-wide transition-colors hover:text-accent ${
                   isSolid ? 'text-ink' : 'text-white/90'
                 }`}
               >
                 {link.label}
+                {/* 現在地インジケータ（1px のアクセント線） */}
+                {isActiveLink(link.href) && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-1 left-0 right-0 h-px bg-accent"
+                  />
+                )}
               </Link>
             ))}
             <Link
@@ -102,6 +150,8 @@ export default function Header() {
             className="md:hidden z-[80] relative p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
             <div className="w-6 h-5 relative flex flex-col justify-between">
               <span className={`w-full h-0.5 transition-all duration-300 ${
@@ -117,12 +167,24 @@ export default function Header() {
           </button>
         </div>
       </div>
+
+      {/* スクロール読了プログレス（下端 border の上に重なる 1px のアクセント線） */}
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-px w-full origin-left bg-accent"
+        style={{ transform: 'scaleX(0)' }}
+      />
     </header>
 
     {/* Mobile Nav Overlay - ヘッダーの外側に配置 */}
     <div
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="メニュー"
       className={`fixed inset-0 bg-ink z-[60] flex items-center justify-center md:hidden transition-all duration-300 ${
-        isMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        isMenuOpen ? 'visible opacity-100 pointer-events-auto' : 'invisible opacity-0 pointer-events-none'
       }`}
       onClick={() => setIsMenuOpen(false)}
     >
@@ -139,7 +201,7 @@ export default function Header() {
 
       {/* メニュー項目 */}
       <nav
-        className={`flex flex-col items-start gap-7 p-8 transition-all duration-500 ${
+        className={`flex max-h-full flex-col items-start gap-7 overflow-y-auto p-8 transition-all duration-500 ${
           isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
         }`}
         onClick={(e) => e.stopPropagation()}
@@ -148,6 +210,7 @@ export default function Header() {
           <Link
             key={link.href}
             href={link.href}
+            aria-current={isActiveLink(link.href) ? 'page' : undefined}
             className={`group flex items-baseline gap-4 transition-all duration-300 ${
               isMenuOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'
             }`}
