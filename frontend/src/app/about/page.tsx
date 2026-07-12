@@ -112,7 +112,10 @@ export default function AboutPage() {
               <SectionHeading no="03" en="ANNUAL EVENTS" title="年間行事" />
             </Reveal>
             <Reveal delay={100}>
-              <div className="mt-12 border-y border-line divide-y divide-line">
+              <div className="mt-12 flex gap-4 md:gap-8">
+                {/* Reveal（data-revealed）に連動して上から伸びる縦レール */}
+                <div className="wire-v self-stretch flex-shrink-0" aria-hidden="true" />
+                <div className="flex-1 min-w-0 border-y border-line divide-y divide-line">
                 {[
                   { month: '4月', title: '新入生歓迎会', desc: '新しい仲間を迎え、活動内容を紹介します。' },
                   { month: '6月', title: 'NHK学生ロボコン', desc: '一年間の集大成。全国の大学とアイディア・技術を競い合います。' },
@@ -127,6 +130,7 @@ export default function AboutPage() {
                     </div>
                   </div>
                 ))}
+                </div>
               </div>
             </Reveal>
           </div>
@@ -139,7 +143,10 @@ export default function AboutPage() {
               <SectionHeading no="04" en="ACHIEVEMENTS" title="実績" />
             </Reveal>
             <Reveal delay={100}>
-              <div className="mt-12 border-y border-line divide-y divide-line">
+              <div className="mt-12 flex gap-4 md:gap-8">
+                {/* Reveal（data-revealed）に連動して上から伸びる縦レール */}
+                <div className="wire-v self-stretch flex-shrink-0" aria-hidden="true" />
+                <div className="flex-1 min-w-0 border-y border-line divide-y divide-line">
                 {achievements.map((achievement, index) => (
                   <div key={index} className="flex flex-col md:flex-row gap-2 md:gap-10 py-6 px-3 md:px-4 hover:bg-white transition-colors">
                     <span className="font-mono text-2xl md:text-3xl font-bold text-ink w-24 flex-shrink-0 leading-tight">
@@ -152,6 +159,7 @@ export default function AboutPage() {
                     </ul>
                   </div>
                 ))}
+                </div>
               </div>
             </Reveal>
           </div>
@@ -160,6 +168,8 @@ export default function AboutPage() {
         {/* メンバー募集 */}
         <section id="recruitment" className="bg-ink text-white">
           <div className="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28">
+            {/* フッター（bg-ink）との同化を防ぐ枠パネル */}
+            <div className="cta-panel p-8 md:p-14">
             <Reveal>
               <SectionHeading no="05" en="JOIN US" title="メンバー募集" dark />
             </Reveal>
@@ -186,6 +196,7 @@ export default function AboutPage() {
                 </div>
               </div>
             </Reveal>
+            </div>
           </div>
         </section>
 

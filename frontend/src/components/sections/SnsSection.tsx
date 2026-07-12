@@ -33,7 +33,7 @@ export default function SnsSection() {
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start mb-16">
           <Reveal>
-            <SectionHeading no="05" en="SOCIAL MEDIA" title="SNS" />
+            <SectionHeading no="06" en="SOCIAL MEDIA" title="SNS" />
           </Reveal>
           <Reveal delay={100}>
             <p className="text-muted leading-relaxed text-lg md:pt-9">

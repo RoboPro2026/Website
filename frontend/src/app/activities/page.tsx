@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 
@@ -32,16 +33,210 @@ const faqs = [
 const contestLabels = ['NHK ROBOCON', 'ABU ROBOCON'];
 const teamLabels = ['MECHANICAL', 'CIRCUIT', 'CONTROL', 'MANAGEMENT'];
 
+// 写真スクロールストーリーのステップ定義。
+// 01 の本文は旧「大会への挑戦」セクションのリード文をそのまま使用、02〜05 は写真の一文キャプション
+const storySteps = [
+  {
+    src: '/assets/robocon2026/field.webp',
+    label: '01 — FIELD',
+    alt: 'NHK学生ロボコンの競技フィールド全景',
+    text: '私たちの活動の中核は、NHK学生ロボコンと、その先にあるABUアジア・太平洋ロボットコンテストでの優勝です。毎年変わる競技課題に対し、アイデアと技術力で挑戦しています。',
+  },
+  {
+    src: '/assets/robocon2026/pit-walk.webp',
+    label: '02 — TO THE PIT',
+    alt: 'ピットへ向かうメンバーの後ろ姿',
+    text: '大会当日。工具を携えてピットへ向かう背中に、一年間の準備の全てを託します。',
+  },
+  {
+    src: '/assets/robocon2026/pit-robots.webp',
+    label: '03 — MACHINES',
+    alt: 'ピットに並ぶ2台のロボット',
+    text: 'ピットに並ぶ機体には、機械・回路・制御——各班の技術が隅々まで詰まっています。',
+  },
+  {
+    src: '/assets/robocon2026/pilot.webp',
+    label: '04 — PILOT',
+    alt: 'コントローラを握る操縦者',
+    text: 'コントローラを握る操縦席。一瞬の判断が、勝敗を分けます。',
+  },
+  {
+    src: '/assets/robocon2026/lineup.webp',
+    label: '05 — LINEUP',
+    alt: '試合直前、機体の横に整列するチーム',
+    text: '機体とともに整列する、この瞬間のために。私たちは次の大会へ挑み続けます。',
+  },
+];
+
+// 地域との繋がりの写真キャプション（communityImages と同順で管理する装飾ラベル）
+const communityFigures = [
+  { fig: 'FIG. 01 — MEETING', alt: '地元企業との交流会' },
+  { fig: 'FIG. 02 — KINDERGARTEN', alt: '幼稚園でのロボット体験' },
+  { fig: 'FIG. 03 — LOCAL EVENT', alt: '地域イベントでの展示' },
+];
+
+/**
+ * 大会への挑戦: 写真スクロールストーリー。
+ * - デスクトップ: 高さ 280vh のセクション内に sticky 1画面を置き、
+ *   本文側に 20% 高の sentinel を5個並べて IntersectionObserver で現在ステップを検出、
+ *   写真スタックをクロスフェード + 2% スケールで切り替える
+ * - モバイル / reduced-motion: sticky なしの縦リスト（写真 + mono ラベル + 一文）にフォールバック
+ */
+function CompetitionStory({ basePath }: { basePath: string }) {
+  const [activeStep, setActiveStep] = useState(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const sentinelRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // reduced-motion は初期判定で縦リストに切り替える
+  useEffect(() => {
+    if (
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setPrefersReducedMotion(true);
+    }
+  }, []);
+
+  // sentinel がビューポート中央帯（上下 45% を除いた帯）に入ったステップをアクティブにする
+  useEffect(() => {
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = Number((entry.target as HTMLElement).dataset.stepIndex);
+            if (!Number.isNaN(index)) setActiveStep(index);
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+    );
+
+    sentinelRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [prefersReducedMotion]);
+
+  // 縦リスト表示（モバイル / reduced-motion フォールバック共通）
+  const listView = (
+    <div className="py-20 md:py-28">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <Reveal>
+          <SectionHeading no="01" en="COMPETITION" title="大会への挑戦" />
+        </Reveal>
+        <div className="mt-12 space-y-14">
+          {storySteps.map((step, index) => (
+            <Reveal key={step.label} delay={index === 0 ? 0 : 80}>
+              <figure>
+                <div className="spec-frame relative aspect-[4/3]">
+                  <Image
+                    src={basePath + step.src}
+                    alt={step.alt}
+                    fill
+                    sizes="(min-width: 768px) 68rem, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-4">
+                  <span className="font-mono text-xs tracking-[0.25em] uppercase text-accent">{step.label}</span>
+                  <p className="mt-2 text-muted leading-relaxed">{step.text}</p>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  // reduced-motion 環境では全ブレークポイントで縦リストに固定
+  if (prefersReducedMotion) {
+    return <section>{listView}</section>;
+  }
+
+  return (
+    <section>
+      {/* モバイル: 縦リスト */}
+      <div className="md:hidden">{listView}</div>
+
+      {/* デスクトップ: sticky スクロールストーリー */}
+      <div className="hidden md:block relative h-[280vh] bg-ink text-white">
+        {/* ステップ検出用 sentinel（各 20% 高でセクション全長をカバー） */}
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          {storySteps.map((_, index) => (
+            <div
+              key={index}
+              data-step-index={index}
+              ref={(el) => {
+                sentinelRefs.current[index] = el;
+              }}
+              className="h-1/5"
+            />
+          ))}
+        </div>
+
+        {/* sticky 1画面 */}
+        <div className="sticky top-0 h-screen overflow-hidden blueprint-grid">
+          <div className="h-full max-w-6xl mx-auto px-5 md:px-8 grid grid-cols-[38%_1fr] gap-12 lg:gap-16 items-center">
+            {/* 左: 見出し + ステップインデックス + 現在ステップの一文 */}
+            <div>
+              <SectionHeading no="01" en="COMPETITION" title="大会への挑戦" dark />
+              <ol className="mt-10 space-y-3" aria-hidden="true">
+                {storySteps.map((step, index) => (
+                  <li
+                    key={step.label}
+                    className={`font-mono text-xs tracking-[0.25em] uppercase transition-colors duration-300 ${
+                      index === activeStep ? 'text-accent' : 'text-white/35'
+                    }`}
+                  >
+                    {step.label}
+                  </li>
+                ))}
+              </ol>
+              <div className="relative mt-10 min-h-[12rem]">
+                {storySteps.map((step, index) => (
+                  <p
+                    key={step.label}
+                    aria-hidden={index !== activeStep}
+                    className={`absolute inset-x-0 top-0 leading-relaxed text-white/80 transition-opacity duration-[600ms] ease-out ${
+                      index === activeStep ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    {step.text}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            {/* 右: 写真スタック（アクティブのみ表示、クロスフェード + 2% スケール） */}
+            <div className="spec-frame-light relative h-[62vh] max-h-[680px]">
+              {storySteps.map((step, index) => (
+                <Image
+                  key={step.src}
+                  src={basePath + step.src}
+                  alt={step.alt}
+                  fill
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                  aria-hidden={index !== activeStep}
+                  className={`object-cover transition-[opacity,transform] duration-[600ms] ease-out ${
+                    index === activeStep ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function ActivitiesPage() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
-  const challengeImages = [
-    basePath + '/assets/home/robo2.png',
-    basePath + '/assets/home/robo1.png',
-    basePath + '/assets/home/robo4.png',
-    basePath + '/assets/home/robo5.png',
-  ];
   const communityImages = [
     basePath + '/assets/home/meeting.png',
     basePath + '/assets/home/hoikuen1.png',
@@ -108,46 +303,48 @@ export default function ActivitiesPage() {
           </div>
         </header>
 
-        {/* --- 全幅スライドショーセクション --- */}
-        <section className="relative w-full h-[70vh] overflow-hidden bg-ink">
-          <div className="sliding-background">
-            {[...challengeImages, ...challengeImages].map((src, index) => (
-              <div key={index} className="slide-image" style={{ backgroundImage: `url(${src})` }} />
-            ))}
-          </div>
-          <div className="content-overlay">
-            <div className="w-full max-w-6xl px-5 md:px-8 text-left">
-              <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">Competition</p>
-              <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">大会への挑戦</h2>
-              <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed text-white/80">
-                私たちの活動の中核は、NHK学生ロボコンと、その先にあるABUアジア・太平洋ロボットコンテストでの優勝です。毎年変わる競技課題に対し、アイデアと技術力で挑戦しています。
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* 大会への挑戦: 写真スクロールストーリー */}
+        <CompetitionStory basePath={basePath} />
 
-        <section className="relative w-full h-[70vh] overflow-hidden bg-ink">
-          <div className="sliding-background-reverse">
-            {[...communityImages, ...communityImages].map((src, index) => (
-              <div key={index} className="slide-image" style={{ backgroundImage: `url(${src})` }} />
-            ))}
-          </div>
-          <div className="content-overlay">
-            <div className="w-full max-w-6xl px-5 md:px-8 text-left">
-              <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">Community</p>
-              <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">地域との繋がり</h2>
-              <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed text-white/80">
+        {/* 地域との繋がり */}
+        <section className="py-20 md:py-28 border-t border-line">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <SectionHeading no="02" en="COMMUNITY" title="地域との繋がり" />
+            </Reveal>
+            <Reveal delay={100}>
+              <p className="mt-10 max-w-3xl text-lg leading-relaxed text-muted">
                 私たちは、ものづくりの楽しさを地域社会と分かち合う活動にも力を入れています。地元の企業との交流会を通じて技術的な知見を深めたり、幼稚園の卒園行事に参加して、子どもたちにロボットに触れる機会を提供したりしています。
               </p>
+            </Reveal>
+            <div className="mt-12 grid md:grid-cols-3 gap-5 md:gap-6">
+              {communityImages.map((src, index) => (
+                <Reveal key={src} delay={index * 80}>
+                  <figure>
+                    <div className="spec-frame relative aspect-[4/3]">
+                      <Image
+                        src={src}
+                        alt={communityFigures[index].alt}
+                        fill
+                        sizes="(min-width: 768px) 23rem, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-3 font-mono text-xs tracking-[0.25em] uppercase text-muted">
+                      {communityFigures[index].fig}
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
             </div>
           </div>
         </section>
 
         {/* 目標とする大会 */}
-        <section className="py-20 md:py-28">
+        <section className="py-20 md:py-28 border-t border-line">
           <div className="max-w-6xl mx-auto px-5 md:px-8">
             <Reveal>
-              <SectionHeading no="01" en="TARGET COMPETITIONS" title="目標とする大会" />
+              <SectionHeading no="03" en="TARGET COMPETITIONS" title="目標とする大会" />
             </Reveal>
             <div className="mt-16 space-y-20 md:space-y-24">
               {contests.map((contest, index) => (
@@ -172,7 +369,7 @@ export default function ActivitiesPage() {
         <section id="teams" className="py-20 md:py-28 border-t border-line">
           <div className="max-w-6xl mx-auto px-5 md:px-8">
             <Reveal>
-              <SectionHeading no="02" en="OUR TEAMS" title="各班の紹介" />
+              <SectionHeading no="04" en="OUR TEAMS" title="各班の紹介" />
             </Reveal>
             <div className="mt-16 space-y-20 md:space-y-24">
               {teams.map((team, index) => (
@@ -197,7 +394,7 @@ export default function ActivitiesPage() {
         <section id="faq" className="py-20 md:py-28 border-t border-line">
           <div className="max-w-6xl mx-auto px-5 md:px-8">
             <Reveal>
-              <SectionHeading no="03" en="FAQ" title="よくある質問" />
+              <SectionHeading no="05" en="FAQ" title="よくある質問" />
             </Reveal>
             <Reveal delay={100}>
               <div className="mt-12 border-y border-line divide-y divide-line">
@@ -223,6 +420,15 @@ export default function ActivitiesPage() {
                     </div>
                   </div>
                 ))}
+              </div>
+            </Reveal>
+            {/* 新入生向け導線 */}
+            <Reveal delay={150}>
+              <div className="mt-12">
+                <Link href="/recruit" className="inline-flex items-center gap-3 border border-ink text-ink px-8 py-4 font-bold hover:bg-ink hover:text-white transition-colors">
+                  新入生の方はこちら
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </Reveal>
           </div>

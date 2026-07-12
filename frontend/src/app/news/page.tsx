@@ -221,7 +221,7 @@ export default function NewsListPage() {
           {/* ページヘッダー: mono 英字ラベル + 日本語大見出し */}
           <header className="pb-10 border-b border-line">
             <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">News</p>
-            <h1 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight text-ink">ニュース</h1>
+            <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-ink">ニュース</h1>
             <p className="mt-5 text-muted max-w-2xl leading-relaxed">
               ロボコンプロジェクトの最新情報、活動報告、イベント告知などをお届けします。
             </p>

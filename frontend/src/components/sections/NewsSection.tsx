@@ -48,7 +48,7 @@ export default function NewsSection() {
     return (
       <section className="py-20 md:py-28 border-t border-line" id="news">
         <div className="max-w-6xl mx-auto px-5 md:px-8">
-          <SectionHeading no="04" en="NEWS" title="ニュース" className="mb-16" />
+          <SectionHeading no="05" en="NEWS" title="ニュース" className="mb-16" />
           <p className="font-mono text-sm text-muted">ニュース記事を読み込んでいます...</p>
         </div>
       </section>
@@ -59,7 +59,7 @@ export default function NewsSection() {
     <section className="py-20 md:py-28 border-t border-line" id="news">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <Reveal>
-          <SectionHeading no="04" en="NEWS" title="ニュース" className="mb-16" />
+          <SectionHeading no="05" en="NEWS" title="ニュース" className="mb-16" />
         </Reveal>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {newsList.map((news, i) => (

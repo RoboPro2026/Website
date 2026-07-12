@@ -28,7 +28,7 @@ export default function SupportersPage() {
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-36 md:px-8 md:pb-20 md:pt-44">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">Supporters</p>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink md:text-5xl">ご支援のお願い</h1>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink md:text-6xl">ご支援のお願い</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
               私たちの活動は、皆様からの温かいご支援によって支えられています。
             </p>
@@ -42,20 +42,38 @@ export default function SupportersPage() {
           <Reveal>
             <SectionHeading no="01" en="MESSAGE" title="ご支援のお願い" />
           </Reveal>
-          <Reveal delay={100}>
-            <div className="mt-10 max-w-3xl space-y-6 text-base leading-relaxed text-muted md:text-lg">
-              <p>
-                長岡技術科学大学ロボコンプロジェクトは、学生の技術力向上と創造性の育成を目指し、NHK学生ロボコンやABUロボコンなどの競技会に挑戦しています。
-              </p>
-              <p>
-                これらの活動を継続・発展させていくためには、資金や機材、場所など、様々な面でのご支援が不可欠です。
-                私たちの活動にご賛同いただける企業・団体・個人の皆様からのご支援を心よりお待ちしております。
-              </p>
-              <p>
-                ご支援いただくことで、学生たちはより高度なロボット開発に挑戦し、将来のエンジニアとして大きく成長することができます。
-              </p>
-            </div>
-          </Reveal>
+          {/* 本文 + 写真の 2 カラム（ご支援が何に変わるかを視覚的に伝える） */}
+          <div className="mt-10 grid items-start gap-10 md:grid-cols-2 md:gap-12">
+            <Reveal delay={100}>
+              <div className="space-y-6 text-base leading-relaxed text-muted md:text-lg">
+                <p>
+                  長岡技術科学大学ロボコンプロジェクトは、学生の技術力向上と創造性の育成を目指し、NHK学生ロボコンやABUロボコンなどの競技会に挑戦しています。
+                </p>
+                <p>
+                  これらの活動を継続・発展させていくためには、資金や機材、場所など、様々な面でのご支援が不可欠です。
+                  私たちの活動にご賛同いただける企業・団体・個人の皆様からのご支援を心よりお待ちしております。
+                </p>
+                <p>
+                  ご支援いただくことで、学生たちはより高度なロボット開発に挑戦し、将来のエンジニアとして大きく成長することができます。
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={180}>
+              <figure>
+                <div className="spec-frame relative aspect-[4/3] w-full">
+                  <Image
+                    src={basePath + '/assets/robocon2026/pit-robots.webp'}
+                    alt="大会ピットに並ぶロボット"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-muted">
+                  FIG. 01 — 大会ピットにて
+                </figcaption>
+              </figure>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -228,18 +246,20 @@ export default function SupportersPage() {
       <section id="contact-info" className="bg-ink py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <Reveal>
-            <SectionHeading no="05" en="CONTACT" title="お問い合わせ" dark />
-            <p className="mt-6 max-w-2xl leading-relaxed text-white/70">
-              ご支援に関するご質問や、具体的な支援方法のご相談は、<br />
-              お問い合わせページよりご連絡ください。
-            </p>
-            <Link
-              href="/contact"
-              className="mt-10 inline-flex items-center gap-3 bg-accent px-8 py-4 font-bold text-white transition-colors hover:bg-white hover:text-ink"
-            >
-              お問い合わせページへ
-              <span aria-hidden="true">→</span>
-            </Link>
+            <div className="cta-panel p-8 md:p-14">
+              <SectionHeading no="05" en="CONTACT" title="お問い合わせ" dark />
+              <p className="mt-6 max-w-2xl leading-relaxed text-white/70">
+                ご支援に関するご質問や、具体的な支援方法のご相談は、<br />
+                お問い合わせページよりご連絡ください。
+              </p>
+              <Link
+                href="/contact"
+                className="mt-10 inline-flex items-center gap-3 bg-accent px-8 py-4 font-bold text-white transition-colors hover:bg-white hover:text-ink"
+              >
+                お問い合わせページへ
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>

@@ -44,21 +44,6 @@ body {
   }
 }
 
-.animate-fadeIn {
-  animation: fadeInScale 0.3s ease-out;
-}
-
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 /* ============================================================
    設計図ユーティリティ（"ENGINEERED" 共通装飾）
    ============================================================ */
@@ -183,72 +168,6 @@ body {
 }
 
 /* ============================================================
-   スライド背景（activities ページで使用）
-   ============================================================ */
-
-.content-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.66);
-  backdrop-filter: blur(1.5px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  padding: 2rem;
-  z-index: 2;
-}
-
-.sliding-background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  display: flex;
-  animation: slide 60s linear infinite;
-  z-index: 1;
-}
-
-.sliding-background-reverse {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  display: flex;
-  animation: slide-reverse 60s linear infinite;
-  z-index: 1;
-}
-
-.slide-image {
-  width: 70vh;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  flex-shrink: 0;
-}
-
-@keyframes slide {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes slide-reverse {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-/* ============================================================
    Contentful Rich Text（news ページで使用）
    ============================================================ */
 
@@ -342,8 +261,6 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   /* 無限ループ系アニメーションを停止 */
-  .sliding-background,
-  .sliding-background-reverse,
   .supporters-marquee {
     animation: none;
   }

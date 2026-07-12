@@ -94,10 +94,10 @@ const faqs = [
   },
 ];
 
-// Discord ブランドアイコン
+// Discord ブランドアイコン（ボタンは ink ベースにし、アイコンのみブランド色 #5865F2 を保持）
 function DiscordIcon({ size = 18 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
   );
 }
 
@@ -112,17 +112,18 @@ export default function RecruitPage() {
       <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-ink">
         <div className="absolute inset-0 z-0">
           <Image
-            src={basePath + "/assets/home/hero.webp"}
-            alt="活動の様子"
+            src={basePath + "/assets/robocon2026/pit-walk.webp"}
+            alt="大会ピットへ向かうメンバー"
             fill
-            className="object-cover opacity-40"
+            className="object-cover object-[70%_center]"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink/90" />
+          {/* 右側の人物を活かし、文字が乗る左側だけグラデーションで暗くする */}
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/50 to-ink/10" />
         </div>
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-20 pt-40 md:px-8 md:pb-28 md:pt-48">
           <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-accent">Recruitment</p>
-          <h1 className="mb-8 text-5xl font-bold leading-[1.1] tracking-tight text-white md:text-7xl">
+          <h1 className="mb-8 text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl">
             新入生の<br />
             <span className="text-accent">君へ</span>
           </h1>
@@ -134,7 +135,7 @@ export default function RecruitPage() {
             href="https://discord.gg/ad9K7Sx985"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-none bg-[#5865F2] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-[#4752C4]"
+            className="inline-flex items-center gap-3 rounded-none border border-white/30 bg-white/10 px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-white/20"
           >
             <DiscordIcon size={16} />
             Discord サーバーに参加
@@ -196,9 +197,10 @@ export default function RecruitPage() {
               自分の興味・得意に合った班を選んで活動できます。入部時に希望班を伝えてください。
             </p>
           </Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {/* モバイルは横スクロール（scroll-snap）、md 以上は 2 カラムグリッド */}
+          <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
             {teams.map((team, idx) => (
-              <Reveal key={team.name} delay={(idx % 2) * 80}>
+              <Reveal key={team.name} delay={(idx % 2) * 80} className="w-[84vw] shrink-0 snap-start md:w-auto">
                 <div className="h-full border border-line bg-white transition-colors hover:border-ink">
                   <div className="relative h-44 w-full border-b border-line">
                     <Image
@@ -232,17 +234,21 @@ export default function RecruitPage() {
           <Reveal>
             <SectionHeading no="04" en="PROCESS" title="入部の流れ" />
           </Reveal>
-          <div className="mt-10 border-t border-line">
-            {steps.map((s, idx) => (
-              <Reveal key={idx} delay={idx * 80}>
-                <div className="grid gap-2 border-b border-line py-8 transition-colors hover:bg-white md:grid-cols-[10rem_16rem_1fr] md:gap-8 md:px-4">
-                  <span className="font-mono text-sm tracking-[0.25em] text-accent">{s.step}</span>
-                  <h3 className="text-xl font-bold text-ink">{s.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted">{s.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          {/* 左の縦レール（.wire-v）が Reveal に連動して上から伸びる */}
+          <Reveal className="relative mt-10">
+            <div aria-hidden="true" className="wire-v absolute left-0 top-0 h-full" />
+            <div className="border-t border-line pl-6 md:pl-10">
+              {steps.map((s, idx) => (
+                <Reveal key={idx} delay={idx * 80}>
+                  <div className="grid gap-2 border-b border-line py-8 transition-colors hover:bg-white md:grid-cols-[10rem_16rem_1fr] md:gap-8 md:px-4">
+                    <span className="font-mono text-sm tracking-[0.25em] text-accent">{s.step}</span>
+                    <h3 className="text-xl font-bold text-ink">{s.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted">{s.desc}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -288,31 +294,33 @@ export default function RecruitPage() {
       <section className="bg-ink py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <Reveal>
-            <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-accent">Join Us</p>
-            <h2 className="mb-6 text-3xl font-bold tracking-tight text-white md:text-5xl">
-              ロボコンで勝ちたい人、待っています。
-            </h2>
-            <p className="mb-10 max-w-2xl text-lg leading-relaxed text-white/70">
-              経験・スキルは問いません。<br />
-              本気でロボコンに挑みたい気持ちがあれば、ぜひ連絡してください。
-            </p>
-            <div className="flex flex-col gap-4 sm:flex-row">
-              <a
-                href="https://discord.gg/ad9K7Sx985"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 rounded-none bg-[#5865F2] px-8 py-4 font-bold text-white transition-colors hover:bg-[#4752C4]"
-              >
-                <DiscordIcon size={20} />
-                Discord サーバーに参加
-              </a>
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center gap-3 border border-white/30 px-8 py-4 font-bold text-white transition-colors hover:bg-white hover:text-ink"
-              >
-                団体概要を見る
-                <span aria-hidden="true">→</span>
-              </Link>
+            <div className="cta-panel p-8 md:p-14">
+              <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-accent">Join Us</p>
+              <h2 className="mb-6 text-3xl font-bold tracking-tight text-white md:text-5xl">
+                ロボコンで勝ちたい人、待っています。
+              </h2>
+              <p className="mb-10 max-w-2xl text-lg leading-relaxed text-white/70">
+                経験・スキルは問いません。<br />
+                本気でロボコンに挑みたい気持ちがあれば、ぜひ連絡してください。
+              </p>
+              <div className="flex flex-col gap-4 sm:flex-row">
+                <a
+                  href="https://discord.gg/ad9K7Sx985"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-3 rounded-none border border-white/30 bg-white/10 px-8 py-4 font-bold text-white transition-colors hover:bg-white/20"
+                >
+                  <DiscordIcon size={20} />
+                  Discord サーバーに参加
+                </a>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center justify-center gap-3 border border-white/30 px-8 py-4 font-bold text-white transition-colors hover:bg-white hover:text-ink"
+                >
+                  団体概要を見る
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
           </Reveal>
         </div>

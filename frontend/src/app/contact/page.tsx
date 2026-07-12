@@ -17,7 +17,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-6xl px-5 pb-16 pt-36 md:px-8 md:pb-20 md:pt-44">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">Contact</p>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink md:text-5xl">お問い合わせ</h1>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink md:text-6xl">お問い合わせ</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
               見学・入部希望から、ご支援・取材のご依頼まで。<br />
               ロボコンプロジェクトに関するお問い合わせはこちらからお願いいたします。
@@ -67,6 +67,12 @@ export default function ContactPage() {
                   見学希望や入部に関する質問は、メールまたはSNSのDMからお気軽にどうぞ。
                 </p>
                 <ul className="mt-6 space-y-3">
+                  <li>
+                    <Link href="/recruit" className="group inline-flex items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-accent">
+                      新入生へ
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
+                  </li>
                   <li>
                     <Link href="/activities#faq" className="group inline-flex items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-accent">
                       よくある質問 (FAQ)
