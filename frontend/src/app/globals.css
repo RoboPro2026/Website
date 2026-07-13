@@ -271,3 +271,83 @@ body {
     transition: none;
   }
 }
+
+/* ============================================================
+   Home interactive（ホームのインタラクティブ演出）
+   ============================================================ */
+
+/* Home interactive */
+
+/* ヒーロー入場: mono ラベル → h1 → 罫線+メタ行 の順に 100ms 刻みで出現 */
+.hero-enter {
+  opacity: 0;
+  animation: hero-enter 0.7s ease-out forwards;
+}
+
+.hero-enter-2 {
+  animation-delay: 100ms;
+}
+
+.hero-enter-3 {
+  animation-delay: 200ms;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ヒーロー画像の Ken Burns（scale 1 → 1.06 へ 1 回だけゆっくりズーム） */
+.hero-kenburns {
+  animation: hero-kenburns 18s ease-out forwards;
+}
+
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* ニュースティッカー: 列を2回複製して半分だけ移動する無限ループ */
+.news-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: news-ticker-scroll 40s linear infinite;
+}
+
+/* hover で一時停止 */
+.news-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes news-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 入場演出なしで即表示 */
+  .hero-enter {
+    animation: none;
+    opacity: 1;
+  }
+
+  /* ズーム・マーキーを停止（ティッカーは JS 側でも静的表示に切り替える） */
+  .hero-kenburns,
+  .news-ticker-track {
+    animation: none;
+  }
+}
