@@ -311,12 +311,9 @@ export default function Home() {
               やるぞ、<br />
               <span className="text-accent">ロボコン</span>
             </h1>
-            <div className="hero-enter hero-enter-3 mt-10 pt-5 border-t border-white/25 flex flex-col md:flex-row md:items-center gap-2 md:gap-8">
+            <div className="hero-enter hero-enter-3 mt-10 pt-5 border-t border-white/25">
               <p className="text-white/85 font-medium tracking-wide">
                 長岡技術科学大学 ロボコンプロジェクト
-              </p>
-              <p className="font-mono text-[11px] md:text-xs tracking-[0.25em] uppercase text-white/50">
-                NHK ROBOCON → ABU ROBOCON
               </p>
             </div>
           </div>
