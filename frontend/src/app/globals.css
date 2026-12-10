@@ -1,295 +1,34 @@
 @import "tailwindcss";
 
-/* Speedy-Rightフォントの定義 */
-@font-face {
-  font-family: 'Speedy-Right';
-  src: url('/fonts/Speedy-Right.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+/* ============================================================
+   デザイントークン（"ENGINEERED" — 設計図と鉄の美学）
+   ============================================================ */
+
+@theme {
+  /* カラー */
+  --color-ink: #101114;    /* 基調ダーク */
+  --color-paper: #f6f6f3;  /* ページ背景 */
+  --color-line: #deded8;   /* 罫線 */
+  --color-accent: #ff4d00; /* セーフティオレンジ（唯一のアクセント） */
+  --color-muted: #62636a;  /* 補助テキスト */
 }
 
-/* 装甲明朝フォントの定義 */
-@font-face {
-  font-family: 'SokoMincho';
-  src: url('/fonts/SokoMincho.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* フォント（next/font の CSS 変数は body に付与されるため inline で参照） */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-speedy: 'Speedy-Right', sans-serif;
-  --font-soko: 'SokoMincho', serif;
+  --font-sans: var(--font-noto-sans-jp), sans-serif;
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* next/font の変数は body に付くため、基本フォントはここで確定させる */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-noto-sans-jp), sans-serif;
 }
 
-/* Speedy-Rightフォントのユーティリティクラス */
-.font-speedy {
-  font-family: 'Speedy-Right', sans-serif;
-}
+/* ============================================================
+   共通アニメーション
+   ============================================================ */
 
-/* 装甲明朝フォントのユーティリティクラス */
-.font-soko {
-  font-family: 'SokoMincho', serif;
-}
-
-/* Header Styles */
-.header {
-  @apply bg-white/80 backdrop-blur-sm border-b border-stone-200 sticky top-0 z-50;
-}
-
-.header-container {
-  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-}
-
-.header-content {
-  @apply flex justify-between items-center h-20;
-}
-
-.header-title {
-  @apply text-2xl font-bold text-orange-600;
-}
-
-.nav-menu {
-  @apply hidden md:flex space-x-10;
-}
-
-.nav-link {
-  @apply text-stone-600 hover:text-orange-500 transition-colors font-medium;
-}
-
-/* Hero Section */
-.hero-section {
-  @apply relative w-full h-screen min-h-[400px] flex items-center justify-center overflow-hidden;
-}
-
-.hero-bg {
-  @apply pointer-events-none absolute top-0 left-0 w-full h-full z-0;
-}
-
-.hero-overlay {
-  @apply absolute inset-0 bg-gradient-to-t from-white to-transparent to-[40%];
-}
-
-.hero-content {
-  @apply relative z-10 flex flex-col items-center justify-center w-full h-full;
-}
-
-.hero-title {
-  @apply text-5xl md:text-7xl font-soko font-bold text-white drop-shadow-lg text-center leading-tight;
-}
-
-.hero-scroll {
-  @apply absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center z-10;
-}
-
-.scroll-text {
-  @apply text-stone-700 text-sm mb-1 tracking-widest;
-}
-
-.scroll-icon {
-  @apply text-stone-700 animate-bounce;
-}
-
-/* Common Section Styles */
-.section-container {
-  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-}
-
-.section-title {
-  @apply text-4xl font-bold mb-6 text-stone-800;
-}
-
-.section-subtitle {
-  @apply text-lg max-w-4xl mx-auto leading-relaxed text-stone-600;
-}
-
-/* About Section */
-.about-section {
-  @apply py-28 bg-white;
-}
-
-.about-subtitle {
-  @apply text-stone-600;
-}
-
-.about-card {
-  @apply relative overflow-hidden rounded-lg shadow-lg h-64 md:h-80;
-}
-
-.about-icon {
-  @apply w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6;
-}
-
-.about-icon-text {
-  @apply text-3xl text-stone-500;
-}
-
-.about-card-title {
-  @apply text-xl font-semibold mb-4 text-stone-800;
-}
-
-.about-card-text {
-  @apply text-stone-600 leading-relaxed;
-}
-
-/* Activities Section */
-.activities-section {
-  @apply hidden;
-}
-
-.activities-subtitle {
-  @apply text-stone-600;
-}
-
-.activity-card {
-  @apply bg-orange-50 p-10 rounded-lg border border-orange-100;
-}
-
-.activity-title {
-  @apply text-2xl font-semibold mb-6 text-stone-800;
-}
-
-.activity-text {
-  @apply text-stone-600 mb-6 leading-relaxed;
-}
-
-.activity-list {
-  @apply space-y-3 text-stone-600;
-}
-
-.activity-item {
-  @apply flex items-start;
-}
-
-.activity-bullet {
-  @apply text-orange-500 mr-3 mt-1 text-sm;
-}
-
-/* Members Section */
-.members-section {
-  @apply py-28 bg-white;
-}
-
-.members-subtitle {
-  @apply text-stone-600;
-}
-
-/* Sponsor Section */
-.sponsor-section {
-  @apply py-28 bg-stone-50;
-}
-
-.sponsor-subtitle {
-  @apply text-stone-600;
-}
-
-.sponsor-grid {
-  @apply flex flex-wrap justify-center items-center gap-x-16 gap-y-10;
-}
-
-.sponsor-logo {
-  @apply h-16 object-contain transition-all duration-300 hover:scale-110;
-}
-
-/* Contact Section */
-.contact-section {
-  @apply py-28 bg-white;
-}
-
-.contact-container {
-  @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center;
-}
-
-.contact-subtitle {
-  @apply text-stone-600;
-}
-
-.contact-card {
-  @apply text-left bg-orange-50 p-8 rounded-lg border border-orange-100;
-}
-
-.contact-card-title {
-  @apply text-xl font-semibold mb-6 text-stone-800;
-}
-
-.contact-info {
-  @apply space-y-2 text-stone-600;
-}
-
-.contact-button {
-  @apply bg-orange-500 text-white px-10 py-3 rounded-md hover:bg-orange-600 transition-all duration-300 font-semibold text-base shadow-sm;
-}
-
-/* Footer Styles */
-.footer {
-  @apply bg-stone-800 text-white py-16;
-}
-
-.footer-title {
-  @apply text-xl font-bold mb-4 text-stone-100;
-}
-
-.footer-text {
-  @apply text-stone-300 mb-8;
-}
-
-.footer-divider {
-  @apply border-t border-stone-700 pt-8;
-}
-
-.footer-copyright {
-  @apply text-stone-400 text-sm;
-}
-
-/* Loading Screen */
-.loading-screen {
-  @apply fixed inset-0 bg-white z-[9999] flex items-center justify-center;
-}
-
-.loading-logo-container {
-  @apply relative w-32 h-32 md:w-48 md:h-48;
-}
-
-.loading-overlay {
-  @apply absolute inset-0 bg-black transition-opacity duration-300;
-}
-
-.loading-progress-bar {
-  @apply mt-8 w-64 h-1 bg-stone-200 rounded-full overflow-hidden;
-}
-
-.loading-progress-fill {
-  @apply h-full bg-orange-500 transition-all duration-300 ease-out;
-}
-
-.loading-text {
-  @apply mt-4 text-center text-stone-600 font-medium;
-}
-
-/* Animations */
 .fade-in {
   animation: fadeIn 0.8s ease-out;
 }
@@ -305,128 +44,159 @@ body {
   }
 }
 
-/* New Footer Styles */
-.new-footer {
-  background-color: #0d244f; /* A deep blue color */
-  color: #a0aec0; /* A light gray color for text */
-  padding: 64px 24px;
+/* ============================================================
+   設計図ユーティリティ（"ENGINEERED" 共通装飾）
+   ============================================================ */
+
+/* 検査図フレーム: 左上・右下に 1px の L 字コーナーマークを描く。
+   写真や図版のラッパーに付与する（position: relative を内包） */
+.spec-frame,
+.spec-frame-light {
+  --spec-frame-color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  position: relative;
 }
 
-.new-footer-container {
-  max-width: 1280px;
-  margin: 0 auto;
+/* ダーク背景・写真上ではこちら（白ベース） */
+.spec-frame-light {
+  --spec-frame-color: rgb(255 255 255 / 0.5);
 }
 
-.new-footer-heading {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 1.5rem;
-  border-left: 3px solid #f97316; /* Orange accent */
-  padding-left: 12px;
-}
-
-.new-footer-link {
-  color: #a0aec0;
-  transition: color 0.2s;
-  text-decoration: none;
-}
-
-.new-footer-link:hover {
-  color: #ffffff;
-  text-decoration: underline;
-}
-
-/* Dynamic Content Section Styles */
-.content-overlay {
+.spec-frame::before,
+.spec-frame::after,
+.spec-frame-light::before,
+.spec-frame-light::after {
+  content: "";
   position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spec-frame::before,
+.spec-frame-light::before {
   top: 0;
+  left: 0;
+  border-top: 1px solid var(--spec-frame-color);
+  border-left: 1px solid var(--spec-frame-color);
+}
+
+.spec-frame::after,
+.spec-frame-light::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid var(--spec-frame-color);
+  border-right: 1px solid var(--spec-frame-color);
+}
+
+/* 設計図グリッド: 24px の細罫 + 96px の太罫の二重グリッド。
+   ダークパネル（bg-ink 系）専用。.cta-panel にも同じ背景を重ねる */
+.blueprint-grid,
+.cta-panel {
+  background-image:
+    repeating-linear-gradient(to right, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to right, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 96px);
+}
+
+/* ダーク CTA 用パネル: 白 15% の枠線 + blueprint-grid + 上端 2px のアクセント線。
+   フッター（bg-ink）との同化を防ぐ */
+.cta-panel {
+  position: relative;
+  border: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.cta-panel::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+/* ホバーワイヤー: 下端にアクセント 1px 線が左から伸びる。
+   hover はポインタ環境限定、focus-visible は全環境で発火 */
+.hover-wire {
+  position: relative;
+}
+
+.hover-wire::after {
+  content: "";
+  position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(0.5px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  padding: 2rem;
-  z-index: 2;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-out;
+  pointer-events: none;
 }
 
-.sliding-background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  display: flex;
-  animation: slide 60s linear infinite;
-  z-index: 1;
-}
-
-.sliding-background-reverse {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  display: flex;
-  animation: slide-reverse 60s linear infinite;
-  z-index: 1;
-}
-
-.slide-image {
-  width: 70vh;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  flex-shrink: 0;
-}
-
-@keyframes slide {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
+@media (hover: hover) and (pointer: fine) {
+  .hover-wire:hover::after {
+    transform: scaleX(1);
   }
 }
 
-@keyframes slide-reverse {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
+.hover-wire:focus-visible::after {
+  transform: scaleX(1);
 }
 
-/* Contentful Rich Text Styles */
+/* キーボードフォーカスが内部のリンク等にある場合も発火させる */
+.hover-wire:has(:focus-visible)::after {
+  transform: scaleX(1);
+}
+
+/* 縦レール線: タイムライン等の 1px 縦線。
+   祖先の Reveal（data-revealed="true"）に連動して上から伸びる */
+.wire-v {
+  width: 1px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.8s ease-out;
+}
+
+[data-revealed="true"] .wire-v {
+  transform: scaleY(1);
+}
+
+/* ============================================================
+   Contentful Rich Text（news ページで使用）
+   ============================================================ */
+
 .contentful-rich-text h1 {
-  @apply text-3xl font-bold text-gray-900 mb-6 mt-8;
+  @apply text-3xl font-bold text-ink mb-6 mt-8;
 }
 
 .contentful-rich-text h2 {
-  @apply text-2xl font-bold text-gray-900 mb-4 mt-6;
+  @apply text-2xl font-bold text-ink mb-4 mt-6;
 }
 
 .contentful-rich-text h3 {
-  @apply text-xl font-semibold text-gray-900 mb-3 mt-5;
+  @apply text-xl font-semibold text-ink mb-3 mt-5;
 }
 
 .contentful-rich-text h4 {
-  @apply text-lg font-semibold text-gray-900 mb-2 mt-4;
+  @apply text-lg font-semibold text-ink mb-2 mt-4;
 }
 
 .contentful-rich-text p {
-  @apply text-gray-700 mb-4 leading-relaxed;
+  @apply text-ink/80 mb-4 leading-relaxed;
 }
 
 .contentful-rich-text ul {
-  @apply list-disc pl-6 mb-4 text-gray-700;
+  @apply list-disc pl-6 mb-4 text-ink/80;
 }
 
 .contentful-rich-text ol {
-  @apply list-decimal pl-6 mb-4 text-gray-700;
+  @apply list-decimal pl-6 mb-4 text-ink/80;
 }
 
 .contentful-rich-text li {
@@ -434,44 +204,145 @@ body {
 }
 
 .contentful-rich-text a {
-  @apply text-orange-600 hover:text-orange-700 underline;
+  @apply text-accent hover:text-ink underline;
 }
 
 .contentful-rich-text blockquote {
-  @apply border-l-4 border-orange-500 pl-4 italic text-gray-600 my-4;
+  @apply border-l border-accent pl-4 italic text-muted my-4;
 }
 
 .contentful-rich-text code {
-  @apply bg-gray-100 px-2 py-1 rounded text-sm font-mono;
+  @apply bg-paper px-2 py-1 text-sm font-mono;
 }
 
 .contentful-rich-text pre {
-  @apply bg-gray-100 p-4 rounded-lg overflow-x-auto mb-4;
+  @apply bg-paper border border-line p-4 overflow-x-auto mb-4;
 }
 
 .contentful-rich-text strong {
-  @apply font-bold text-gray-900;
+  @apply font-bold text-ink;
 }
 
 .contentful-rich-text em {
   @apply italic;
 }
 
-.wave-divider {
-  @apply hidden;
+/* Supporters marquee */
+/* ホームのサポーターロゴが横にゆっくり流れる無限ループ */
+.supporters-marquee {
+  display: flex;
+  width: max-content;
+  animation: supporters-scroll 45s linear infinite;
 }
 
-@keyframes fadeIn {
+/* 左右端をフェードさせるマスク */
+.supporters-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@keyframes supporters-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================================
+   prefers-reduced-motion: reduce の一括対応
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* 無限ループ系アニメーションを停止 */
+  .supporters-marquee {
+    animation: none;
+  }
+
+  /* 装飾線のアニメーションを無効化（状態変化は即時反映される） */
+  .hover-wire::after,
+  .wire-v {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Home interactive（ホームのインタラクティブ演出）
+   ============================================================ */
+
+/* Home interactive */
+
+/* ヒーロー入場: mono ラベル → h1 → 罫線+メタ行 の順に 100ms 刻みで出現 */
+.hero-enter {
+  opacity: 0;
+  animation: hero-enter 0.7s ease-out forwards;
+}
+
+.hero-enter-2 {
+  animation-delay: 100ms;
+}
+
+.hero-enter-3 {
+  animation-delay: 200ms;
+}
+
+@keyframes hero-enter {
   from {
     opacity: 0;
-    transform: scale(0.95);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.3s ease-out;
+/* ヒーロー画像の Ken Burns（scale 1 → 1.06 へ 1 回だけゆっくりズーム） */
+.hero-kenburns {
+  animation: hero-kenburns 18s ease-out forwards;
+}
+
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* ニュースティッカー: 列を2回複製して半分だけ移動する無限ループ */
+.news-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: news-ticker-scroll 40s linear infinite;
+}
+
+/* hover で一時停止 */
+.news-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes news-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 入場演出なしで即表示 */
+  .hero-enter {
+    animation: none;
+    opacity: 1;
+  }
+
+  /* ズーム・マーキーを停止（ティッカーは JS 側でも静的表示に切り替える） */
+  .hero-kenburns,
+  .news-ticker-track {
+    animation: none;
+  }
 }

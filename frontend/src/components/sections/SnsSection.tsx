@@ -1,4 +1,6 @@
 import React from 'react';
+import SectionHeading from '@/components/ui/SectionHeading';
+import Reveal from '@/components/ui/Reveal';
 
 const SOCIAL_LINKS = [
   {
@@ -10,8 +12,7 @@ const SOCIAL_LINKS = [
     ),
     url: 'https://x.com/nut_robopro',
     username: '@nut_robopro',
-    description: '日々の活動の様子や、大会の速報などをリアルタイムで発信しています。',
-    color: 'bg-black hover:bg-stone-800'
+    description: '活動のお知らせや大会速報を投稿しています。',
   },
   {
     name: 'Instagram',
@@ -22,49 +23,55 @@ const SOCIAL_LINKS = [
     ),
     url: 'https://instagram.com/nut_robopro/',
     username: '@nut_robopro',
-    description: '活動の裏側やメンバーの日常、イベントの様子などを写真でお届けしています。',
-    color: 'bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 hover:from-yellow-500 hover:via-red-600 hover:to-purple-700'
+    description: '製作中の写真や、大会・イベントの写真を投稿しています。',
   }
 ];
 
 export default function SnsSection() {
   return (
-    <section className="py-24 bg-white" id="sns">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Social Media</h2>
-          <p className="text-gray-600 text-lg">
-            SNSを通じて、私たちの日常や活動の裏側をお届けしています。<br />
-            ぜひフォローして、最新情報をチェックしてください。
-          </p>
+    <section className="py-20 md:py-28 border-t border-line" id="sns">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start mb-16">
+          <Reveal>
+            <SectionHeading no="06" en="SOCIAL MEDIA" title="SNS" />
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="text-muted leading-relaxed text-lg md:pt-9">
+              活動のお知らせや写真は、XとInstagramに掲載しています。
+            </p>
+          </Reveal>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {SOCIAL_LINKS.map((sns) => (
-            <a
-              key={sns.name}
-              href={sns.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative overflow-hidden rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-100 bg-white flex flex-col items-center text-center"
-            >
-              <div className={`w-16 h-16 rounded-full flex items-center justify-center text-white mb-6 transition-transform duration-300 group-hover:scale-110 ${sns.color}`}>
-                {sns.icon}
-              </div>
-              
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">{sns.name}</h3>
-              <p className="text-orange-600 font-medium mb-4">{sns.username}</p>
-              <p className="text-gray-600 leading-relaxed">
-                {sns.description}
-              </p>
-              
-              <div className="mt-8 flex items-center text-gray-400 group-hover:text-orange-600 font-bold text-sm transition-colors">
-                FOLLOW US
-                <svg className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </div>
-            </a>
+        <div className="grid md:grid-cols-2 gap-5">
+          {SOCIAL_LINKS.map((sns, i) => (
+            <Reveal key={sns.name} delay={i * 80}>
+              <a
+                href={sns.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-white border border-line hover:border-ink transition-colors p-8 md:p-10 flex flex-col h-full"
+              >
+                <div className="flex items-center justify-between mb-8 text-ink">
+                  {sns.icon}
+                  <span className="font-mono text-xs tracking-[0.25em] text-muted">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <h3 className="text-2xl font-bold text-ink mb-1">{sns.name}</h3>
+                <p className="font-mono text-sm text-accent mb-5">{sns.username}</p>
+                <p className="text-muted leading-relaxed flex-grow">
+                  {sns.description}
+                </p>
+
+                <div className="mt-8 inline-flex items-center gap-2 font-mono text-xs tracking-[0.25em] uppercase text-ink group-hover:text-accent transition-colors">
+                  FOLLOW US
+                  <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </div>
+              </a>
+            </Reveal>
           ))}
         </div>
       </div>

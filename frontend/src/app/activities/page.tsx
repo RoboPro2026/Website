@@ -2,40 +2,115 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import SectionHeading from '@/components/ui/SectionHeading';
+import Reveal from '@/components/ui/Reveal';
 
 const faqs = [
   {
     question: "プログラミングやロボット製作の未経験者でも大丈夫ですか？",
-    answer: "はい、未経験者も大歓迎です！現在のメンバーも多くが未経験からスタートしています。先輩による講習会や、チーム内でのサポート体制が整っていますので、安心してご参加ください。"
+    answer: "はい。入部前の製作経験は問いません。講習会や班での作業を通じて、設計・加工・プログラミングを学べます。"
   },
   {
     question: "部費はかかりますか？",
-    answer: "年度によって異なります。例として2025年度は10000円です。また、合宿や遠征などの際には別途、実費負担が発生する場合があります。"
+    answer: "部費は年度によって異なり、2025年度は10,000円でした。今年度の金額はお問い合わせください。合宿・遠征には別途費用がかかる場合があります。"
   },
   {
     question: "活動頻度はどのくらいですか？",
-    answer: "大会の時期や班によって異なりますが、基本的には週3〜4回程度活動しています。大会直前は活動日が増えることもありますが、学業との両立ができるよう柔軟に対応しています。"
+    answer: "週3〜4回程度で、班や時期によって異なります。大会前は活動日が増えることがあります。"
   },
   {
     question: "兼部は可能ですか？",
-    answer: "可能です。実際に他のサークルやアルバイトと掛け持ちしているメンバーもいます。ただし、大会前などは忙しくなるため、ご自身でのスケジュール管理が重要になります。"
+    answer: "可能です。他のサークルやアルバイトと掛け持ちしているメンバーもいます。大会前は作業が増えるため、予定の調整が必要です。"
   },
   {
     question: "見学はいつでもできますか？",
-    answer: "はい、見学は随時受け付けています！事前にSNSのDMやメールでご連絡いただければ、活動場所への案内や詳しい説明が可能です。飛び入りも歓迎ですが、活動していない時間帯もあるため事前連絡をおすすめします。"
+    answer: "見学は随時受け付けています。不在の場合があるため、事前にメールかSNSのDMで日時をご相談ください。"
   }
 ];
+
+// 装飾用の英字モノラベル（データ配列とは独立に管理）
+const contestLabels = ['NHK ROBOCON', 'ABU ROBOCON'];
+const teamLabels = ['MECHANICAL', 'CIRCUIT', 'CONTROL', 'MANAGEMENT'];
+
+// NHK学生ロボコン2026の大会写真。
+const storySteps = [
+  {
+    src: '/assets/robocon2026/field.webp',
+    label: '01 — FIELD',
+    alt: 'NHK学生ロボコンの競技フィールド全景',
+    caption: '競技フィールド',
+  },
+  {
+    src: '/assets/robocon2026/pit-walk.webp',
+    label: '02 — TO THE PIT',
+    alt: 'ピットへ向かうメンバーの後ろ姿',
+    caption: 'ピットへ',
+  },
+  {
+    src: '/assets/robocon2026/pit-robots.webp',
+    label: '03 — MACHINES',
+    alt: 'ピットに並ぶ2台のロボット',
+    caption: '出場機体',
+  },
+  {
+    src: '/assets/robocon2026/pilot.webp',
+    label: '04 — PILOT',
+    alt: 'コントローラを握る操縦者',
+    caption: '操縦席',
+  },
+  {
+    src: '/assets/robocon2026/lineup.webp',
+    label: '05 — LINEUP',
+    alt: '試合直前、機体の横に整列するチーム',
+    caption: '試合前',
+  },
+];
+
+// 地域との繋がりの写真キャプション（communityImages と同順で管理する装飾ラベル）
+const communityFigures = [
+  { fig: 'FIG. 01 — MEETING', alt: '地元企業との交流会' },
+  { fig: 'FIG. 02 — KINDERGARTEN', alt: '幼稚園でのロボット体験' },
+  { fig: 'FIG. 03 — LOCAL EVENT', alt: '地域イベントでの展示' },
+];
+
+// 大会写真のギャラリー。
+function CompetitionStory({ basePath }: { basePath: string }) {
+  return (
+    <section className="py-20 md:py-28">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <Reveal>
+          <SectionHeading no="01" en="COMPETITION" title="大会の記録" />
+          <p className="mt-6 text-muted">NHK学生ロボコン2026</p>
+        </Reveal>
+        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
+          {storySteps.map((step) => (
+            <figure key={step.label}>
+              <div className="spec-frame relative aspect-[4/3]">
+                <Image
+                  src={basePath + step.src}
+                  alt={step.alt}
+                  fill
+                  sizes="(min-width: 1152px) 520px, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-4">
+                <span className="font-mono text-xs tracking-[0.25em] uppercase text-accent">{step.label}</span>
+                <p className="mt-2 text-muted">{step.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function ActivitiesPage() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
-  const challengeImages = [
-    basePath + '/assets/home/robo2.png',
-    basePath + '/assets/home/robo1.png',
-    basePath + '/assets/home/robo4.png',
-    basePath + '/assets/home/robo5.png',
-  ];
   const communityImages = [
     basePath + '/assets/home/meeting.png',
     basePath + '/assets/home/hoikuen1.png',
@@ -45,22 +120,22 @@ export default function ActivitiesPage() {
   const teams = [
     {
       name: '機械班',
-      description: 'ロボットの"身体"を作るエキスパート。3DCADによる設計から、工作機械を駆使した部品製作まで、アイデアを物理的な形にする役割を担います。',
-      imageUrl: basePath + "/assets/home/hero.png"
+      description: '3DCADでの機体設計、工作機械での部品加工、組み立てを担当します。',
+      imageUrl: basePath + "/assets/home/hero.webp"
     },
     {
       name: '回路班',
-      description: 'ロボットの"神経"を司る電子回路のプロフェッショナル。モータードライバやセンサー基板の設計・製作を行い、ロボットに命を吹き込みます。',
+      description: 'モータードライバやセンサー基板など、機体に載せる電子回路を設計・製作します。',
       imageUrl: basePath + "/assets/home/denshi.png"
     },
     {
       name: '制御班',
-      description: 'ロボットの"頭脳"を開発するプログラマー集団。マイコンのプログラミングやAIによる画像認識など、ソフトウェアでロボットの動きを制御します。',
+      description: 'マイコンのプログラミングや画像認識など、ロボットを動かすソフトウェアを開発します。',
       imageUrl: basePath + "/assets/home/seigyo.png"
     },
     {
       name: '運営班',
-      description: 'プロジェクト全体を支える縁の下の力持ち。スポンサー渉外、広報活動、会計管理など、円滑なプロジェクト運営に不可欠な役割を担います。',
+      description: 'スポンサー対応、広報、会計などを担当します。',
       imageUrl: basePath + "/assets/home/syougaikatsudou.png"
     }
   ];
@@ -68,13 +143,13 @@ export default function ActivitiesPage() {
   const contests = [
     {
       name: 'NHK学生ロボコン',
-      description: 'NHKが主催する、全国の大学が参加するロボットコンテストです。毎年異なる競技課題が設定され、学生たちの独創的なアイデアと技術力が試されます。この大会で優勝したチームが、日本代表としてABUロボコンへの出場権を得ます。',
+      description: '全国の大学が参加するロボットコンテストです。毎年発表される競技課題に合わせて機体を製作します。',
       imageUrl: basePath + "/assets/home/nhk.png",
       alt: "NHK学生ロボコン ロゴ",
     },
     {
       name: 'ABUロボコン',
-      description: 'アジア・太平洋地域の放送局が共同で制作する国際的なロボットコンテストです。各国の国内大会を勝ち抜いた代表チームが一堂に会し、技術力とアイデアを競い合います。私たちにとって、世界一を目指すための最高の舞台です。',
+      description: 'アジア・太平洋地域の代表チームが出場する国際大会です。NHK学生ロボコンで優勝し、日本代表として出場することを目指しています。',
       imageUrl: basePath + "/assets/home/abu.png",
       alt: "ABUロボコン ロゴ",
     }
@@ -85,131 +160,153 @@ export default function ActivitiesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-800">
-      <main className="fade-in">
+    <div className="min-h-screen bg-paper text-ink">
+      <main>
 
-        <div className="max-w-5xl mx-auto py-24 px-4 md:px-8 lg:px-16">
-          <header className="text-center mb-20 pt-10">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-4">
-              Activities
-              <span className="block text-lg font-normal text-orange-600 mt-2 tracking-normal">活動内容</span>
-            </h1>
-            <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
-               私たちの活動のフィールドは、ロボットコンテストだけではありません。<br/>
-               技術を研鑽し、地域と繋がり、未来を創造する様々な活動を行っています。
-            </p>
-          </header>
-        </div>
-
-        {/* --- Full-width Dynamic Sections --- */}
-        <section className="relative w-full h-[70vh] overflow-hidden bg-gray-900">
-          <div className="sliding-background">
-            {[...challengeImages, ...challengeImages].map((src, index) => (
-              <div key={index} className="slide-image" style={{ backgroundImage: `url(${src})` }} />
-            ))}
-          </div>
-          <div className="content-overlay">
-            <div className="max-w-3xl text-center">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">大会への挑戦</h2>
-              <p className="text-lg md:text-xl leading-relaxed">
-                私たちの活動の中核は、NHK学生ロボコンと、その先にあるABUアジア・太平洋ロボットコンテストでの優勝です。毎年変わる競技課題に対し、アイデアと技術力で挑戦しています。
+        {/* ページヘッダー */}
+        <header className="pt-36 pb-14 md:pt-44 md:pb-20 border-b border-line">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">Activities</p>
+              <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-ink">活動内容</h1>
+              <p className="mt-6 text-lg text-muted max-w-2xl leading-relaxed">
+                NHK学生ロボコンに向けた機体製作を中心に、地域イベントでの展示や地元企業との交流を行っています。
               </p>
-            </div>
+            </Reveal>
           </div>
-        </section>
+        </header>
 
-        <section className="relative w-full h-[70vh] overflow-hidden bg-gray-900">
-          <div className="sliding-background-reverse">
-            {[...communityImages, ...communityImages].map((src, index) => (
-              <div key={index} className="slide-image" style={{ backgroundImage: `url(${src})` }} />
-            ))}
-          </div>
-          <div className="content-overlay">
-            <div className="max-w-4xl text-center">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">地域との繋がり</h2>
-              <p className="text-lg md:text-xl leading-relaxed">
-                私たちは、ものづくりの楽しさを地域社会と分かち合う活動にも力を入れています。地元の企業との交流会を通じて技術的な知見を深めたり、幼稚園の卒園行事に参加して、子どもたちにロボットに触れる機会を提供したりしています。
+        {/* 大会写真 */}
+        <CompetitionStory basePath={basePath} />
+
+        {/* 地域との繋がり */}
+        <section className="py-20 md:py-28 border-t border-line">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <SectionHeading no="02" en="COMMUNITY" title="地域交流" />
+            </Reveal>
+            <Reveal delay={100}>
+              <p className="mt-10 max-w-3xl text-lg leading-relaxed text-muted">
+                地元企業との交流会や、地域イベントでのロボット展示に参加しています。幼稚園の卒園行事では、子どもたちにロボットを体験してもらいました。
               </p>
-            </div>
-          </div>
-        </section>
-
-        <div className="py-24 bg-stone-50">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900">
-              目標とする大会
-            </h2>
-            {contests.map((contest, index) => (
-              <div key={contest.name} className={`flex flex-col gap-12 items-center ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-                <div className="md:w-1/2">
-                  <Image src={contest.imageUrl} alt={contest.alt} width={500} height={300} className="rounded-2xl shadow-xl object-cover w-full h-64 md:h-80" />
-                </div>
-                <div className="md:w-1/2">
-                  <h3 className="text-3xl font-bold text-gray-900 mb-6 pb-2 border-b-4 border-orange-500 inline-block">{contest.name}</h3>
-                  <p className="text-lg leading-relaxed text-gray-600">{contest.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <section id="teams" className="mb-24">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-900">
-              各班の紹介
-            </h2>
-            <div className="space-y-24">
-              {teams.map((team, index) => (
-                <div key={team.name} className={`flex flex-col gap-10 ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-                  <div className="md:w-1/2">
-                    <Image src={team.imageUrl} alt={team.name} width={500} height={350} className="rounded-2xl shadow-xl object-cover h-64 md:h-80 w-full" />
-                  </div>
-                  <div className="md:w-1/2 flex flex-col justify-center">
-                    <h3 className="text-3xl font-bold text-orange-600 mb-6">{team.name}</h3>
-                    <p className="text-lg leading-relaxed text-gray-600">{team.description}</p>
-                  </div>
-                </div>
+            </Reveal>
+            <div className="mt-12 grid md:grid-cols-3 gap-5 md:gap-6">
+              {communityImages.map((src, index) => (
+                <Reveal key={src} delay={index * 80}>
+                  <figure>
+                    <div className="spec-frame relative aspect-[4/3]">
+                      <Image
+                        src={src}
+                        alt={communityFigures[index].alt}
+                        fill
+                        sizes="(min-width: 768px) 23rem, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-3 font-mono text-xs tracking-[0.25em] uppercase text-muted">
+                      {communityFigures[index].fig}
+                    </figcaption>
+                  </figure>
+                </Reveal>
               ))}
             </div>
-          </section>
-        </main>
+          </div>
+        </section>
+
+        {/* 目標とする大会 */}
+        <section className="py-20 md:py-28 border-t border-line">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <SectionHeading no="03" en="TARGET COMPETITIONS" title="目標とする大会" />
+            </Reveal>
+            <div className="mt-16 space-y-20 md:space-y-24">
+              {contests.map((contest, index) => (
+                <Reveal key={contest.name} delay={80}>
+                  <div className={`flex flex-col gap-10 md:gap-14 items-center ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+                    <div className="md:w-1/2">
+                      <Image src={contest.imageUrl} alt={contest.alt} width={500} height={300} className="border border-line object-cover w-full h-64 md:h-80" />
+                    </div>
+                    <div className="md:w-1/2">
+                      <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">{contestLabels[index]}</p>
+                      <h3 className="mt-3 text-3xl font-bold tracking-tight text-ink pb-4 border-b border-line">{contest.name}</h3>
+                      <p className="mt-6 text-lg leading-relaxed text-muted">{contest.description}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 各班の紹介 */}
+        <section id="teams" className="py-20 md:py-28 border-t border-line">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <SectionHeading no="04" en="OUR TEAMS" title="各班の紹介" />
+            </Reveal>
+            <div className="mt-16 space-y-20 md:space-y-24">
+              {teams.map((team, index) => (
+                <Reveal key={team.name} delay={80}>
+                  <div className={`flex flex-col gap-10 md:gap-14 ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+                    <div className="md:w-1/2">
+                      <Image src={team.imageUrl} alt={team.name} width={500} height={350} className="border border-line object-cover h-64 md:h-80 w-full" />
+                    </div>
+                    <div className="md:w-1/2 flex flex-col justify-center">
+                      <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">{teamLabels[index]}</p>
+                      <h3 className="mt-3 text-3xl font-bold tracking-tight text-ink">{team.name}</h3>
+                      <p className="mt-6 text-lg leading-relaxed text-muted">{team.description}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* FAQ セクション */}
-        <section id="faq" className="py-24 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">FAQ</h2>
-              <p className="text-gray-600">よくある質問</p>
-            </div>
-            
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
-                <div key={index} className="bg-stone-50 rounded-xl border border-stone-200 overflow-hidden hover:shadow-md transition-shadow">
-                  <button
-                    onClick={() => toggleFaq(index)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none"
-                  >
-                    <span className="text-lg font-bold text-gray-900 pr-8">Q. {faq.question}</span>
-                    <span className={`flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white border border-stone-200 text-orange-600 transition-transform duration-300 ${openFaqIndex === index ? 'rotate-180 bg-orange-50 border-orange-200' : ''}`}>
-                      <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M2 4l4 4 4-4" />
-                      </svg>
-                    </span>
-                  </button>
-                  <div className={`transition-all duration-300 ease-in-out ${openFaqIndex === index ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
-                    <div className="px-6 pb-6 pt-0 text-gray-600 leading-relaxed mt-2">
-                      <div className="flex gap-3">
-                        <span className="font-bold text-orange-600 flex-shrink-0">A.</span>
-                        <span>{faq.answer}</span>
+        <section id="faq" className="py-20 md:py-28 border-t border-line">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <Reveal>
+              <SectionHeading no="05" en="FAQ" title="よくある質問" />
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="mt-12 border-y border-line divide-y divide-line">
+                {faqs.map((faq, index) => (
+                  <div key={index} className="hover:bg-white transition-colors">
+                    <button
+                      onClick={() => toggleFaq(index)}
+                      className="w-full px-3 md:px-4 py-6 text-left flex items-center justify-between gap-6 focus:outline-none"
+                      aria-expanded={openFaqIndex === index}
+                    >
+                      <span className="text-lg font-bold text-ink">Q. {faq.question}</span>
+                      <span className="flex-shrink-0 font-mono text-xl text-accent" aria-hidden="true">
+                        {openFaqIndex === index ? '−' : '+'}
+                      </span>
+                    </button>
+                    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaqIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+                      <div className="px-3 md:px-4 pb-6 text-muted leading-relaxed">
+                        <div className="flex gap-3">
+                          <span className="font-bold text-accent flex-shrink-0">A.</span>
+                          <span>{faq.answer}</span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </Reveal>
+            {/* 新入生向け導線 */}
+            <Reveal delay={150}>
+              <div className="mt-12">
+                <Link href="/recruit" className="inline-flex items-center gap-3 border border-ink text-ink px-8 py-4 font-bold hover:bg-ink hover:text-white transition-colors">
+                  新入生の方はこちら
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </Reveal>
           </div>
         </section>
-        
+
       </main>
     </div>
   );
