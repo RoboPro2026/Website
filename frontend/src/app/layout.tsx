@@ -25,7 +25,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "長岡技科大ロボコンプロジェクト",
-  description: "長岡技術科学大学ロボコンプロジェクトの公式サイト。NHK学生ロボコン、ABUロボコンへの挑戦や地域活動の情報を発信しています。",
+  description: "長岡技術科学大学ロボコンプロジェクトの公式サイト。活動内容、大会実績、メンバー募集、ご支援の案内を掲載しています。",
 };
 
 export default function RootLayout({

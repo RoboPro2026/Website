@@ -11,7 +11,7 @@ const teams = [
     name: '機械班',
     en: 'Mechanical',
     imgSrc: '/assets/home/kikai2.png',
-    description: 'ロボットの骨格を作る班です。CADソフトを使って設計し、旋盤やフライス盤などの工作機械で部品を加工します。「形にする」喜びを最前線で感じられます。',
+    description: 'CADで機体を設計し、旋盤やフライス盤で部品を加工します。機体の組み立ても担当します。',
     skills: ['CAD設計 (Fusion 360 など)', '機械加工・切削', '3Dプリンタ・レーザー加工'],
     welcome: '機構設計・構造解析・加工に興味がある人向き',
   },
@@ -19,7 +19,7 @@ const teams = [
     name: '回路班',
     en: 'Electrical',
     imgSrc: '/assets/home/denshi.png',
-    description: 'モーターやセンサーを動かすための電子回路を設計・製作する班です。基板設計からはんだ付けまで、ロボットの「神経系」を担います。',
+    description: 'モーターやセンサーを動かす電子回路を設計・製作します。基板設計、はんだ付け、機体の配線を担当します。',
     skills: ['回路設計・基板設計 (KiCad など)', 'マイコン (STM32 など)', 'はんだ付け・電装'],
     welcome: '電気・電子回路の設計や、モータ駆動・センサ回路に興味がある人向き',
   },
@@ -27,7 +27,7 @@ const teams = [
     name: '制御班',
     en: 'Control',
     imgSrc: '/assets/home/seigyo.png',
-    description: 'ロボットが自律的に動くためのソフトウェアを書く班です。センサーのデータを処理し、モーターを制御するプログラムを組み上げます。',
+    description: 'センサーのデータ処理、モーター制御、自律動作などのプログラムを開発します。',
     skills: ['組み込み C/C++', 'ROS / Linux', '制御理論・画像処理'],
     welcome: '組み込み・制御アルゴリズム・自律動作の実装に興味がある人向き',
   },
@@ -35,9 +35,9 @@ const teams = [
     name: '運営班',
     en: 'Management',
     imgSrc: '/assets/home/syougaikatsudou.png',
-    description: '広報・スポンサー対応・イベント企画など、チーム全体を支える班です。ロボット製作以外のスキルでもチームに貢献できます。',
+    description: 'SNSでの広報、スポンサー対応、イベント企画、会計を担当します。',
     skills: ['広報・SNS運用', 'デザイン・映像制作', 'スポンサー・渉外'],
-    welcome: '広報・渉外・チーム運営でプロジェクトを動かしたい人向き',
+    welcome: '広報・渉外・会計に興味がある人向き',
   },
 ];
 
@@ -45,52 +45,52 @@ const teams = [
 const experiences = [
   {
     no: '01',
-    title: '本物の大会に出る',
-    desc: 'NHK学生ロボコンという全国規模の大会に、チームの一員として挑戦できます。製作したロボットが大舞台で動く瞬間は格別です。',
+    title: '大会に向けて製作する',
+    desc: 'NHK学生ロボコンの競技課題に合わせて機体を製作し、試走や調整を重ねます。',
   },
   {
     no: '02',
-    title: '実践的な技術を身につける',
-    desc: '授業では学べない実践的な技術——設計・加工・回路・プログラミング——を実際のものづくりを通じて身につけられます。就活・院試でも活きるスキルが得られます。',
+    title: '設計・加工・プログラミング',
+    desc: 'CADでの設計、工作機械での加工、基板製作、プログラミングなど、所属する班で必要な技術を学び、機体製作に使います。',
   },
   {
     no: '03',
-    title: '仲間と本気で挑む',
-    desc: '学年・学科を超えたチームで、同じ目標に向かって取り組む経験は、大学生活の大きな財産になります。',
+    title: '班で分担して作る',
+    desc: '機械・回路・制御の各班で仕様や作業予定を相談し、担当する部分を組み合わせて動作を確認します。',
   },
 ];
 
 // 入部の流れ
 const steps = [
-  { step: 'STEP 1', title: '新歓イベントに参加', desc: '毎年4月に開催する新入生歓迎会に参加してください。作業室の見学や他のメンバーとの交流ができます。' },
+  { step: 'STEP 1', title: '新歓イベントに参加', desc: '4月の新入生歓迎会で、作業室を見学し、各班の活動について聞くことができます。' },
   { step: 'STEP 2', title: '希望班を決めて入部', desc: 'このページの班紹介を参考に、入りたい班を決めて入部手続きをします。' },
-  { step: 'STEP 3', title: 'ロボット製作スタート', desc: '即戦力として現場に入ります。メンバー全員で実際のロボット製作を進めていきます。' },
+  { step: 'STEP 3', title: 'ロボット製作スタート', desc: '所属する班のメンバーと一緒に、設計・製作などの作業に参加します。' },
 ];
 
 const faqs = [
   {
     q: '初心者でも入れますか？',
-    a: 'もちろんです！入部時点での知識・経験は一切問いません。メンバー同士で学び合いながら進めていきます。高専ロボコン経験者も歓迎です。',
+    a: 'はい。入部前の製作経験は問いません。講習会や班での作業を通じて学べます。',
   },
   {
     q: '活動日はいつですか？',
-    a: '平日・休日ともに作業室を利用できます。試験前や就活時期など、学業との両立を最優先しています。自分のペースで参加できます。',
+    a: '平日・休日ともに作業室を利用できます。活動日は班や大会までの予定によって異なります。',
   },
   {
     q: '掛け持ち（他サークル兼部）はできますか？',
-    a: 'できます。実際に他のサークルや部活と掛け持ちしているメンバーも多くいます。',
+    a: 'できます。他のサークルや部活と掛け持ちしているメンバーもいます。',
   },
   {
     q: 'どの班に入るか決めていなくても大丈夫ですか？',
-    a: '入部前にある程度決めておくことを推奨しています。このページの班紹介を参考に、新歓イベントで他のメンバーと話しながら決めてください。',
+    a: '入部時に希望班を伝えてください。迷っている場合は、新歓イベントで各班のメンバーに相談できます。',
   },
   {
     q: '費用はかかりますか？',
-    a: '部費が必要です。詳細はお問い合わせください。機材・工具類は部が所有しているものを使用できます。',
+    a: '部費が必要です。今年度の金額はお問い合わせください。作業には部の機材・工具を使えます。',
   },
   {
     q: '大学院生でも入れますか？',
-    a: '申し訳ありませんが、NHK学生ロボコンの参加資格が学部生に限られているため、大学院生の入部はお断りしています。学部在学中にぜひご参加ください。',
+    a: '現在、入部対象は学部生です。大学院生の入部は受け付けていません。',
   },
 ];
 
@@ -124,12 +124,10 @@ export default function RecruitPage() {
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-20 pt-40 md:px-8 md:pb-28 md:pt-48">
           <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-accent">Recruitment</p>
           <h1 className="mb-8 text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-6xl">
-            新入生の<br />
-            <span className="text-accent">君へ</span>
+            新入生の<span className="text-accent">方へ</span>
           </h1>
           <p className="mb-10 max-w-xl text-lg leading-relaxed text-white/70">
-            ロボットで、本気で世界を目指す。<br />
-            長岡技科大ロボコンプロジェクトへようこそ。
+            長岡技科大で、ロボコンに参加しませんか。<br /> 班ごとの作業内容と入部方法を紹介します。
           </p>
           <a
             href="https://discord.gg/ad9K7Sx985"
@@ -152,16 +150,13 @@ export default function RecruitPage() {
           <Reveal delay={100}>
             <div className="mt-10 max-w-3xl space-y-6 text-base leading-relaxed text-muted md:text-lg">
               <p>
-                私たちは、NHK学生ロボコンでの<strong className="font-bold text-ink">優勝</strong>、そして世界大会である
-                <strong className="font-bold text-ink">ABUロボコン</strong>への出場を目標に掲げる、長岡技術科学大学の学生団体です。
+                長岡技術科学大学の学生団体です。NHK学生ロボコンでの<strong className="font-bold text-ink">優勝</strong>と、<strong className="font-bold text-ink">ABUロボコン</strong>への出場を目指しています。
               </p>
               <p>
-                毎年1から設計・製作するロボットは、機械・電気・ソフトウェアのすべてが絡み合う複雑なシステムです。
-                「機械班」「回路班」「制御班」「運営班」の4つの班が互いに連携し、一台のロボットを完成させます。
+                毎年の競技課題に合わせて、ロボットを設計・製作しています。活動は機械・回路・制御・運営の4班に分かれています。
               </p>
               <p>
-                大学で学ぶ知識を実際のものづくりで試せる場所。それがロボコンプロジェクトです。
-                経験・学年・学科は問いませんが、<strong className="font-bold text-ink">本気で勝ちにいく覚悟のある人</strong>を求めています。
+                募集対象は、長岡技術科学大学の<strong className="font-bold text-ink">学部1〜4年生・全課程</strong>です。入部前の製作経験は問いません。
               </p>
             </div>
           </Reveal>
@@ -297,11 +292,10 @@ export default function RecruitPage() {
             <div className="cta-panel p-8 md:p-14">
               <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-accent">Join Us</p>
               <h2 className="mb-6 text-3xl font-bold tracking-tight text-white md:text-5xl">
-                ロボコンで勝ちたい人、待っています。
+                見学・入部の相談
               </h2>
               <p className="mb-10 max-w-2xl text-lg leading-relaxed text-white/70">
-                経験・スキルは問いません。<br />
-                本気でロボコンに挑みたい気持ちがあれば、ぜひ連絡してください。
+                見学希望や入部についての質問は、Discordで受け付けています。
               </p>
               <div className="flex flex-col gap-4 sm:flex-row">
                 <a

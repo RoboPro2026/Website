@@ -97,10 +97,7 @@ NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 # Strapiバックエンド（未使用の場合は不要）
 NEXT_PUBLIC_STRAPI_API_URL=http://localhost:1337
 
-# デプロイ先に応じて設定
-NEXT_PUBLIC_BASE_PATH=          # localhost: 空文字
-# NEXT_PUBLIC_BASE_PATH=/Website          # GitHub Pages
-# NEXT_PUBLIC_BASE_PATH=/~robocon        # 大学サーバー
+# NEXT_PUBLIC_BASE_PATH は next.config.ts から設定されるため、ここでの指定は不要
 ```
 
 > :warning: **`.env.local` はGitにコミットしないこと**（`.gitignore` 対象）。  
@@ -115,10 +112,12 @@ NEXT_PUBLIC_BASE_PATH=          # localhost: 空文字
 | デプロイ先 | basePath | URL例 |
 |------------|----------|-------|
 | GitHub Pages | `/Website` | `https://[org].github.io/Website/` |
-| 大学サーバー | `/~robocon` | `https://[domain]/~robocon/` |
+| 大学サーバー | `/~robocon` | `https://mcweb.nagaokaut.ac.jp/~robocon/` |
 | ローカル | （なし） | `http://localhost:3000/` |
 
-デプロイ時は `NEXT_PUBLIC_BASE_PATH` を切り替えてビルドする。
+公開先は `frontend/next.config.ts` の `isNagaokaUT` と環境変数 `GITHUB_PAGES` で切り替える。大学サーバー向けは `isNagaokaUT = true` にする。
+
+大学サーバーへのビルド・rsync転送・公開確認の手順は、[大学サーバーへのデプロイ手順](DEPLOYMENT.md)を参照。
 
 ---
 
@@ -264,7 +263,8 @@ export const supporters: Supporter[] = [
 
 ```bash
 cd frontend
-NEXT_PUBLIC_BASE_PATH=/Website npm run build
+# 事前に next.config.ts の isNagaokaUT を false にする
+GITHUB_PAGES=true npm run build
 # out/ ディレクトリを gh-pages ブランチなどに配置
 ```
 

@@ -12,7 +12,7 @@ const SOCIAL_LINKS = [
     ),
     url: 'https://x.com/nut_robopro',
     username: '@nut_robopro',
-    description: '日々の活動の様子や、大会の速報などをリアルタイムで発信しています。',
+    description: '活動のお知らせや大会速報を投稿しています。',
   },
   {
     name: 'Instagram',
@@ -23,7 +23,7 @@ const SOCIAL_LINKS = [
     ),
     url: 'https://instagram.com/nut_robopro/',
     username: '@nut_robopro',
-    description: '活動の裏側やメンバーの日常、イベントの様子などを写真でお届けしています。',
+    description: '製作中の写真や、大会・イベントの写真を投稿しています。',
   }
 ];
 
@@ -37,8 +37,7 @@ export default function SnsSection() {
           </Reveal>
           <Reveal delay={100}>
             <p className="text-muted leading-relaxed text-lg md:pt-9">
-              SNSを通じて、私たちの日常や活動の裏側をお届けしています。<br />
-              ぜひフォローして、最新情報をチェックしてください。
+              活動のお知らせや写真は、XとInstagramに掲載しています。
             </p>
           </Reveal>
         </div>

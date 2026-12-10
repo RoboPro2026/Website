@@ -6,8 +6,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 
 const achievements = [
-  { year: '2025', details: ['東海地区交流ロボコンにてRohm株式会社様より特別賞受賞。'] },
-  { year: '2024', details: ['NHK学生ロボコン2024にてベスト4および技術賞を受賞。'] },
+  { year: '2025', details: ['NHK学生ロボコン2025にてベスト4および技術賞を受賞。', '東海地区交流ロボコンにてRohm株式会社様より特別賞受賞。'] },
   { year: '2021', details: ['NHK学生ロボコン2021にて優勝およびABUロボコン出場。'] },
   { year: '2020', details: ['オンライン！学ロボFESTIVALに参加。パナソニックシステムソリューションズジャパン株式会社様より特別賞を受賞。'] },
   { year: '2019', details: ['NHK学生ロボコン2019にてベスト8およびアイディア賞を受賞。', '東海地区交流ロボコンにて第3位入賞。', 'SummerRobotContestにて第3位入賞。'] },
@@ -43,7 +42,7 @@ export default function AboutPage() {
               <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">About</p>
               <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-ink">団体概要</h1>
               <p className="mt-6 text-lg text-muted max-w-2xl leading-relaxed">
-                私たち長岡技術科学大学ロボコンプロジェクトの活動と歴史について
+                団体の活動、年間行事、大会実績を紹介します。
               </p>
             </Reveal>
           </div>
@@ -58,11 +57,10 @@ export default function AboutPage() {
             <Reveal delay={100}>
               <div className="mt-10 max-w-3xl space-y-6 text-lg text-muted leading-relaxed">
                 <p>
-                  長岡技術科学大学ロボコンプロジェクトは、NHK学生ロボコンやABUアジア・太平洋ロボットコンテストでの優勝を最終目標に掲げ、日々活動している学生団体です。
-                  単にロボットを製作するだけでなく、その過程で得られる知識、技術、そしてチームワークを大切にしています。
+                  長岡技術科学大学の学生団体です。NHK学生ロボコンとABUロボコンでの優勝を目指し、競技用ロボットを設計・製作しています。
                 </p>
                 <p>
-                  私たちは、学年や専門分野を問わず、初心者から経験者まで、多様なバックグラウンドを持つメンバーが協力し合い、一つの目標に向かって切磋琢磨しています。
+                  機械・回路・制御・運営の4班で活動しています。学部1〜4年生の全課程から参加でき、入部前の製作経験は問いません。
                 </p>
               </div>
             </Reveal>
@@ -73,7 +71,7 @@ export default function AboutPage() {
         <section id="activities" className="py-20 md:py-28 border-t border-line">
           <div className="max-w-6xl mx-auto px-5 md:px-8">
             <Reveal>
-              <SectionHeading no="02" en="WHAT WE DO" title="活動の柱" />
+              <SectionHeading no="02" en="WHAT WE DO" title="活動内容" />
             </Reveal>
             <div className="mt-12 grid md:grid-cols-2 gap-6">
               <Reveal delay={60}>
@@ -81,7 +79,7 @@ export default function AboutPage() {
                   <span className="font-mono text-xs tracking-[0.25em] text-accent">01</span>
                   <h3 className="mt-6 text-2xl font-bold tracking-tight text-ink">ロボット製作</h3>
                   <p className="mt-4 text-muted leading-relaxed">
-                    大会のルールに基づき、毎年新しいロボットをゼロから設計・製作します。アイデア出しから設計、加工、組立、プログラミング、そしてテストまで、ロボット開発の全工程を学生主体で行います。
+                    毎年の競技課題に合わせてロボットを製作します。機構の検討、設計、加工、組み立て、プログラミング、動作確認を学生が担当します。
                   </p>
                 </div>
               </Reveal>
@@ -90,7 +88,7 @@ export default function AboutPage() {
                   <span className="font-mono text-xs tracking-[0.25em] text-accent">02</span>
                   <h3 className="mt-6 text-2xl font-bold tracking-tight text-ink">班活動</h3>
                   <p className="mt-4 text-muted leading-relaxed">
-                    活動は主に「機械班」「回路班」「制御班」「運営班」の4つの班に分かれて行われます。各班が専門性を高めつつ、連携を取ることで、複雑なロボットシステムを完成させます。
+                    機械班は機体、回路班は基板や配線、制御班はソフトウェアを担当します。運営班は広報、スポンサー対応、会計などを行います。
                   </p>
                 </div>
               </Reveal>
@@ -117,10 +115,10 @@ export default function AboutPage() {
                 <div className="wire-v self-stretch flex-shrink-0" aria-hidden="true" />
                 <div className="flex-1 min-w-0 border-y border-line divide-y divide-line">
                 {[
-                  { month: '4月', title: '新入生歓迎会', desc: '新しい仲間を迎え、活動内容を紹介します。' },
-                  { month: '6月', title: 'NHK学生ロボコン', desc: '一年間の集大成。全国の大学とアイディア・技術を競い合います。' },
-                  { month: '8月', title: 'ABUロボコン', desc: 'NHK学生ロボコンで優勝すると、日本代表として世界と戦います。' },
-                  { month: '9月', title: '各種交流大会', desc: '新体制でのロボット製作が始まります。技術共有やチームビルディングを行います。' }
+                  { month: '4月', title: '新入生歓迎会', desc: '活動紹介と作業室の見学を行います。' },
+                  { month: '6月', title: 'NHK学生ロボコン', desc: '競技課題に合わせて製作したロボットで出場します。' },
+                  { month: '8月', title: 'ABUロボコン', desc: 'NHK学生ロボコンで優勝し、日本代表としての出場を目指します。' },
+                  { month: '9月', title: '各種交流大会', desc: '新体制で機体を製作し、交流大会に参加します。' }
                 ].map((event, idx) => (
                   <div key={idx} className="grid md:grid-cols-[8rem_1fr] gap-2 md:gap-8 py-6 px-3 md:px-4 hover:bg-white transition-colors">
                     <span className="font-mono text-lg text-accent">{event.month}</span>
@@ -177,14 +175,14 @@ export default function AboutPage() {
               <div className="mt-10 max-w-3xl">
                 <p className="text-white/70 leading-relaxed">
                   長岡技術科学大学 学部1～4年生の全課程学生を募集中。<br/>
-                  ロボットが好き、ものづくりが好きなら、経験は問いません。<br/>
-                  一緒に世界を目指す仲間をお待ちしています。
+                  入部前の製作経験は問いません。<br/>
+                  見学・入部のご相談は、お問い合わせページからご連絡ください。
                 </p>
                 <div className="mt-10 border border-white/15 p-6 md:p-8">
                   <h3 className="font-bold text-lg mb-4 text-accent">募集要項</h3>
                   <ul className="space-y-2 text-sm text-white/70">
-                    <li className="flex items-center gap-2">✓ 全学年・全学科対象</li>
-                    <li className="flex items-center gap-2">✓ 初心者・未経験者大歓迎</li>
+                    <li className="flex items-center gap-2">✓ 学部1〜4年生・全課程対象</li>
+                    <li className="flex items-center gap-2">✓ 製作経験不問</li>
                     <li className="flex items-center gap-2">✓ 高専ロボコン経験者も歓迎</li>
                   </ul>
                 </div>

@@ -5,7 +5,7 @@ import Reveal from '@/components/ui/Reveal';
 
 export const metadata = {
   title: 'お問い合わせ | 長岡技術科学大学 ロボコンプロジェクト',
-  description: '長岡技術科学大学ロボコンプロジェクトへのお問い合わせページです。見学、入部希望、ご支援、取材のご依頼など、お気軽にご連絡ください。',
+  description: '長岡技術科学大学ロボコンプロジェクトの連絡先。見学・入部、ご支援、取材についてのご相談を受け付けています。',
 };
 
 export default function ContactPage() {
@@ -19,8 +19,7 @@ export default function ContactPage() {
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">Contact</p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink md:text-6xl">お問い合わせ</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              見学・入部希望から、ご支援・取材のご依頼まで。<br />
-              ロボコンプロジェクトに関するお問い合わせはこちらからお願いいたします。
+              見学・入部、ご支援、取材についてのご相談を受け付けています。
             </p>
           </Reveal>
         </div>
@@ -35,8 +34,7 @@ export default function ContactPage() {
           <Reveal delay={100}>
             <div className="mt-10 border border-line bg-white p-8 md:p-12">
               <p className="max-w-xl leading-relaxed text-muted">
-                お問い合わせは以下のメールアドレスまでお願いいたします。<br />
-                内容を確認次第、担当者より返信させていただきます。
+                以下のアドレスへご連絡ください。内容を確認し、担当者から返信します。
               </p>
               <a
                 href="mailto:robopro.nut@gmail.com"
@@ -63,8 +61,7 @@ export default function ContactPage() {
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">For Students</p>
                 <h3 className="mt-4 text-xl font-bold text-ink">学生の皆様へ</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted">
-                  長岡技科大ロボコンプロジェクトでは、いつでも新しい仲間を募集しています！
-                  見学希望や入部に関する質問は、メールまたはSNSのDMからお気軽にどうぞ。
+                  見学・入部の相談は、メールまたはSNSのDMで受け付けています。
                 </p>
                 <ul className="mt-6 space-y-3">
                   <li>
@@ -81,7 +78,7 @@ export default function ContactPage() {
                   </li>
                   <li>
                     <Link href="/about" className="group inline-flex items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-accent">
-                      活動内容について
+                      団体概要
                       <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                     </Link>
                   </li>
@@ -95,8 +92,7 @@ export default function ContactPage() {
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">For Companies</p>
                 <h3 className="mt-4 text-xl font-bold text-ink">企業・団体の皆様へ</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted">
-                  活動をご支援いただけるスポンサー様を募集しております。
-                  協賛の内容や特典などの詳細は、専用ページをご覧ください。
+                  資金・物品によるご支援を募っています。支援方法やロゴ掲載などのご案内は、ご支援ページをご覧ください。
                 </p>
                 <div className="mt-6">
                   <Link href="/sponsorship" className="group inline-flex items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-accent">

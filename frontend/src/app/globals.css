@@ -235,11 +235,6 @@ body {
   animation: supporters-scroll 45s linear infinite;
 }
 
-/* hover で一時停止 */
-.supporters-marquee:hover {
-  animation-play-state: paused;
-}
-
 /* 左右端をフェードさせるマスク */
 .supporters-marquee-mask {
   -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);

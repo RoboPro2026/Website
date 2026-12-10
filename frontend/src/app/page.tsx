@@ -21,24 +21,24 @@ const imageUrls = [
 // 実績ハイライト（about ページの実績データに基づく）
 const highlights = [
   { year: '2021', label: 'NHK ROBOCON', result: '優勝' },
-  { year: '2024', label: 'NHK ROBOCON', result: 'ベスト4・技術賞' },
+  { year: '2025', label: 'NHK ROBOCON', result: 'ベスト4・技術賞' },
   { year: '2021', label: 'ABU ROBOCON', result: '出場' },
 ];
 
 // 大会の記録（NHK学生ロボコン2026 の写真。先頭の field は左の大判に使う）
 const fieldPhotos = [
-  { src: '/assets/robocon2026/field.webp', fig: 'FIG. 01', caption: '競技フィールド俯瞰', alt: 'NHK学生ロボコンの競技フィールド。試合中の2台の機体' },
+  { src: '/assets/robocon2026/field.webp', fig: 'FIG. 01', caption: '競技フィールド', alt: 'NHK学生ロボコンの競技フィールド。試合中の2台の機体' },
   { src: '/assets/robocon2026/pilot.webp', fig: 'FIG. 02', caption: '操縦席', alt: 'コントローラを手にする操縦担当メンバーとTVカメラ' },
-  { src: '/assets/robocon2026/lineup.webp', fig: 'FIG. 03', caption: '試合直前の整列', alt: '試合直前、機体の横に整列するチームメンバー' },
-  { src: '/assets/robocon2026/pit-robots.webp', fig: 'FIG. 04', caption: 'ピットの機体', alt: 'ピットに置かれた2台の機体' },
-  { src: '/assets/robocon2026/pit-walk.webp', fig: 'FIG. 05', caption: 'ピットへ向かうメンバー', alt: '工具ベルトを身に着けピットへ向かうメンバーの後ろ姿' },
+  { src: '/assets/robocon2026/lineup.webp', fig: 'FIG. 03', caption: '試合前', alt: '試合直前、機体の横に整列するチームメンバー' },
+  { src: '/assets/robocon2026/pit-robots.webp', fig: 'FIG. 04', caption: '出場機体', alt: 'ピットに置かれた2台の機体' },
+  { src: '/assets/robocon2026/pit-walk.webp', fig: 'FIG. 05', caption: 'ピットへ', alt: '工具ベルトを身に着けピットへ向かうメンバーの後ろ姿' },
 ];
 
 // 年間スケジュール（months は該当する月。NOW / NEXT バッジの判定に使う）
 const scheduleItems = [
-  { month: '4-5月', months: [4, 5], title: '新歓・チーム結成', desc: '新入生を迎え、新たなチーム体制でスタートします。' },
-  { month: '6月', months: [6], title: 'NHK学生ロボコン', desc: '国内予選。これまでの成果をぶつける最大の舞台です。' },
-  { month: '8月', months: [8], title: 'ABUロボコン', desc: '世界大会。各国の代表と技術を競い合います。' },
+  { month: '4-5月', months: [4, 5], title: '新歓・チーム結成', desc: '新入生歓迎会と班分けを行います。' },
+  { month: '6月', months: [6], title: 'NHK学生ロボコン', desc: '毎年の競技課題に合わせて製作した機体で出場します。' },
+  { month: '8月', months: [8], title: 'ABUロボコン', desc: 'NHK学生ロボコンで優勝し、日本代表としての出場を目指します。' },
   { month: '10-3月', months: [10, 11, 12, 1, 2, 3], title: '技術継承・開発', desc: '次年度に向けた基礎研究や講習会を行います。' },
 ];
 
@@ -431,8 +431,7 @@ export default function Home() {
             </Reveal>
             <Reveal delay={100}>
               <p className="text-muted leading-relaxed text-lg md:pt-9">
-                長岡技科大ロボコンプロジェクトは、NHK学生ロボコンでの優勝、そして世界大会であるABUロボコンへの出場を目指して活動しています。
-                「機械」「回路」「制御」「運営」の4つの班に分かれ、それぞれの得意分野を活かして、1台のロボットを作り上げています。
+                長岡技科大の学生団体です。NHK学生ロボコンでの優勝とABUロボコンへの出場を目指し、機械・回路・制御・運営の4班で活動しています。
               </p>
             </Reveal>
           </div>
@@ -440,10 +439,10 @@ export default function Home() {
           {/* 4班カード（モバイルは横 scroll-snap、md 以上はグリッド） */}
           <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-pl-5 -mx-5 px-5 pb-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 md:overflow-visible">
             {[
-              { name: '機械班', en: 'Mechanical', description: 'CADでの設計から加工まで。ロボットのカタチを一から作り上げます。', imgSrc: '/assets/home/kikai2.png' },
-              { name: '回路班', en: 'Electrical', description: '基板設計や配線を行い、ロボットが動くための神経回路を繋ぎます。', imgSrc: '/assets/home/denshi.png' },
-              { name: '制御班', en: 'Control', description: 'プログラミングを駆使して、ロボットに命を吹き込み、自在に操ります。', imgSrc: '/assets/home/seigyo.png' },
-              { name: '運営班', en: 'Management', description: '広報やイベント企画など、ロボット製作以外の面からチームを支えます。', imgSrc: '/assets/home/syougaikatsudou.png' }
+              { name: '機械班', en: 'Mechanical', description: 'CADでの機体設計、部品の加工、組み立てを担当します。', imgSrc: '/assets/home/kikai2.png' },
+              { name: '回路班', en: 'Electrical', description: 'モータードライバやセンサー基板の設計・製作、配線を担当します。', imgSrc: '/assets/home/denshi.png' },
+              { name: '制御班', en: 'Control', description: 'センサーの処理やモーター制御など、ソフトウェアを開発します。', imgSrc: '/assets/home/seigyo.png' },
+              { name: '運営班', en: 'Management', description: '広報、スポンサー対応、イベント企画、会計を担当します。', imgSrc: '/assets/home/syougaikatsudou.png' }
             ].map((team, i) => (
               <Reveal key={team.name} delay={i * 80} className="w-[84vw] shrink-0 snap-start md:w-auto">
                 <div className="group hover-wire relative h-96 overflow-hidden border border-line">
@@ -478,12 +477,11 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start mb-16">
             <Reveal>
-              <SectionHeading no="03" en="FIELD" title="活動のフィールド" />
+              <SectionHeading no="03" en="FIELD" title="主な活動" />
             </Reveal>
             <Reveal delay={100}>
               <p className="text-muted leading-relaxed text-lg md:pt-9">
-                本気で技術を競い合うロボコンへの挑戦。<br className="hidden md:block"/>
-                そして、ものづくりの楽しさを伝える地域交流。どちらも私たちの大切な活動です。
+                大会に向けたロボット製作と、地域イベントでの展示・体験会を行っています。
               </p>
             </Reveal>
           </div>
@@ -501,13 +499,12 @@ export default function Home() {
                 </div>
                 <div className="p-8 md:p-12 flex flex-col flex-grow">
                   <span className="font-mono text-xs tracking-[0.25em] text-accent mb-6">FIELD 01</span>
-                  <h3 className="text-2xl font-bold text-ink mb-4">ロボコンへの挑戦</h3>
+                  <h3 className="text-2xl font-bold text-ink mb-4">ロボット製作</h3>
                   <p className="text-muted mb-8 flex-grow leading-relaxed">
-                    目指すはNHK学生ロボコン優勝、そして世界一。
-                    毎年発表されるユニークな課題ルールに対し、チーム全員でアイデアを出し合い、独自のロボットを開発しています。
+                    毎年の競技課題に合わせて、機構の検討から設計、加工、組み立て、プログラミング、動作確認まで行います。
                   </p>
                   <Link href="/activities" className="group inline-flex items-center gap-2 font-bold text-ink hover:text-accent transition-colors">
-                    大会実績を見る
+                    大会について見る
                     <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                   </Link>
                 </div>
@@ -526,10 +523,9 @@ export default function Home() {
                 </div>
                 <div className="p-8 md:p-12 flex flex-col flex-grow">
                   <span className="font-mono text-xs tracking-[0.25em] text-accent mb-6">FIELD 02</span>
-                  <h3 className="text-2xl font-bold text-ink mb-4">地域との繋がり</h3>
+                  <h3 className="text-2xl font-bold text-ink mb-4">地域交流</h3>
                   <p className="text-muted mb-8 flex-grow leading-relaxed">
-                    「ものづくりって楽しい！」を伝えるために、地域のイベント参加や子ども向けのワークショップを開催しています。
-                    技術を通じた交流を大切にしています。
+                    地域イベントでのロボット展示や、子ども向けの体験会を行っています。
                   </p>
                   <Link href="/activities" className="group inline-flex items-center gap-2 font-bold text-ink hover:text-accent transition-colors">
                     地域活動を見る
@@ -588,13 +584,13 @@ export default function Home() {
             </Reveal>
             <Reveal delay={100}>
               <p className="text-muted leading-relaxed text-lg md:pt-9">
-                私たちの活動は、多くの企業様・団体様からのご支援によって支えられています。
+                活動をご支援いただいている企業・団体の皆様です。
               </p>
             </Reveal>
           </div>
         </div>
 
-        {/* ロゴが横に流れる無限ループ（hover で一時停止） */}
+        {/* ロゴが横に流れる無限ループ */}
         <Reveal delay={150}>
           <div className="border-y border-line bg-white py-10 overflow-hidden supporters-marquee-mask">
             <div className="supporters-marquee">
@@ -602,7 +598,7 @@ export default function Home() {
                 <div
                   key={`${supporter.src}-${i}`}
                   aria-hidden={i >= shuffledSupporters.length}
-                  className="relative w-[140px] h-[64px] md:w-[160px] md:h-[72px] mx-8 md:mx-10 shrink-0 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                  className="relative w-[140px] h-[64px] md:w-[160px] md:h-[72px] mx-8 md:mx-10 shrink-0"
                 >
                   <Image
                     src={basePath + supporter.src}
@@ -646,8 +642,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={100}>
                 <p className="text-lg md:text-xl text-white/70 max-w-2xl mb-12 leading-relaxed">
-                  ロボット製作に興味がある方、私たちの活動をご支援いただける方。<br/>
-                  まずはお気軽にお問い合わせください。
+                  見学・入部、ご支援、取材のご相談を受け付けています。
                 </p>
               </Reveal>
               <Reveal delay={200}>

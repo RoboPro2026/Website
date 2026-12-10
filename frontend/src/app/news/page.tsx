@@ -19,111 +19,122 @@ export default function NewsListPage() {
   const [newsList, setNewsList] = useState<ResolvedNewsEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedArticle, setSelectedArticle] = useState<ResolvedNewsEntry | null>(null);
-  const [articleLoading, setArticleLoading] = useState(false);
+  const [articleStatus, setArticleStatus] = useState<'idle' | 'loading' | 'ready' | 'not-found' | 'error'>('idle');
+  const [listError, setListError] = useState(false);
 
   useEffect(() => {
+    let disposed = false;
+    let requestId = 0;
+
+    // 一覧と詳細で共有し、記事を切り替えるたびにタグを取得し直さない。
+    // タグだけ取得できなくても、記事本文は表示する。
+    const tagsPromise = fetchAllTags().catch((error) => {
+      console.error('Error fetching news tags:', error);
+      return [] as Tag[];
+    });
+    const resolveTags = (item: Entry, allTags: Tag[]): ResolvedNewsEntry => {
+      const tagMap = new Map(allTags.map(tag => [tag.sys.id, tag]));
+      const tags = (item.metadata?.tags ?? [])
+        .map(tagLink => tagMap.get(tagLink.sys.id))
+        .filter((tag): tag is Tag => Boolean(tag));
+      return {
+        ...item,
+        metadata: { ...item.metadata, tags },
+      } as unknown as ResolvedNewsEntry;
+    };
+
     async function getNews() {
       try {
         const [newsResponse, allTags] = await Promise.all([
-          fetchContentful('clubNews', {
-            order: '-fields.date',
-          }),
-          fetchAllTags()
+          fetchContentful('clubNews', { order: '-fields.date' }),
+          tagsPromise,
         ]);
-
-        const tagMap = new Map<string, Tag>();
-        for (const tag of allTags) {
-          tagMap.set(tag.sys.id, tag);
+        if (!disposed) {
+          setNewsList(newsResponse.items.map(item => resolveTags(item, allTags)));
         }
-
-        const newsItemsWithResolvedTags = newsResponse.items.map(item => {
-          const resolvedTags = item.metadata?.tags
-            ?.map(tagLink => tagMap.get(tagLink.sys.id))
-            .filter(Boolean) as Tag[] || [];
-
-          return {
-            ...item,
-            metadata: { ...item.metadata, tags: resolvedTags }
-          };
-        });
-
-        setNewsList(newsItemsWithResolvedTags as unknown as ResolvedNewsEntry[]);
       } catch (error) {
-        console.error('Error fetching news:', error);
+        if (!disposed) {
+          console.error('Error fetching news:', error);
+          setListError(true);
+        }
       } finally {
-        setLoading(false);
+        if (!disposed) setLoading(false);
       }
     }
-    getNews();
-  }, []);
 
-  // ハッシュからIDを取得して記事を読み込む
-  useEffect(() => {
     const handleHashChange = async () => {
       const hash = window.location.hash;
-      console.log('Hash changed:', hash);
-      const match = hash.match(/#id=(.+)/);
+      const currentRequestId = ++requestId;
+      const id = new URLSearchParams(hash.slice(1)).get('id');
+      const isCurrent = () => !disposed
+        && currentRequestId === requestId
+        && window.location.hash === hash;
 
-      if (match && match[1]) {
-        const id = match[1];
-        console.log('Loading article with ID:', id);
-        setArticleLoading(true);
+      setSelectedArticle(null);
+      if (id === null) {
+        setArticleStatus('idle');
+        return;
+      }
+      if (!id) {
+        setArticleStatus('not-found');
+        return;
+      }
+      setArticleStatus('loading');
 
-        try {
-          const [newsResponse, allTags] = await Promise.all([
-            fetchContentful('clubNews'),
-            fetchAllTags()
-          ]);
-
-          const article = newsResponse.items.find((item: Entry) => item.sys.id === id);
-
-          console.log('Article found:', article ? 'Yes' : 'No');
-
-          if (article) {
-            const tagMap = new Map<string, Tag>();
-            for (const tag of allTags) {
-              tagMap.set(tag.sys.id, tag);
-            }
-
-            const resolvedTags = article.metadata?.tags
-              ?.map((tagLink) => tagMap.get(tagLink.sys.id))
-              .filter(Boolean) as Tag[] || [];
-
-            setSelectedArticle({
-              ...article,
-              metadata: { ...article.metadata, tags: resolvedTags }
-            } as unknown as ResolvedNewsEntry);
-            console.log('Selected article set:', article.fields.title);
-          } else {
-            console.log('Article not found with ID:', id);
-          }
-        } catch (error) {
-          console.error('Error loading article:', error);
-        } finally {
-          setArticleLoading(false);
+      try {
+        const [newsResponse, allTags] = await Promise.all([
+          fetchContentful('clubNews', { 'sys.id': id, limit: 1 }),
+          tagsPromise,
+        ]);
+        // 戻る操作・記事切り替え・アンマウント後の応答は反映しない。
+        if (!isCurrent()) return;
+        const article = newsResponse.items[0];
+        if (article) {
+          setSelectedArticle(resolveTags(article, allTags));
+          setArticleStatus('ready');
+        } else {
+          setArticleStatus('not-found');
         }
-      } else {
-        setSelectedArticle(null);
+      } catch (error) {
+        if (!isCurrent()) return;
+        console.error('Error loading article:', error);
+        setArticleStatus('error');
       }
     };
 
-    handleHashChange();
+    void getNews();
+    void handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
-
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    return () => {
+      disposed = true;
+      window.removeEventListener('hashchange', handleHashChange);
+    };
   }, []);
 
   const goBack = () => {
     window.location.hash = '';
+    setSelectedArticle(null);
+    setArticleStatus('idle');
   };
 
-  console.log('Current state:', { loading, selectedArticle: selectedArticle?.sys.id });
-
-  if (loading) {
+  // 詳細の状態は一覧の読み込み状況に依存させない。
+  if (articleStatus === 'loading' || articleStatus === 'not-found' || articleStatus === 'error') {
+    const message = articleStatus === 'loading'
+      ? '記事を読み込んでいます…'
+      : articleStatus === 'not-found'
+        ? '記事が見つかりませんでした。'
+        : '記事を読み込めませんでした。時間をおいて再度お試しください。';
     return (
-      <div className="min-h-screen bg-paper flex items-center justify-center">
-        <p className="font-mono text-xs tracking-[0.3em] uppercase text-muted">Loading…</p>
-      </div>
+      <main className="min-h-screen bg-paper pt-32 md:pt-36 pb-20 px-5 md:px-8">
+        <div className="max-w-3xl mx-auto">
+          <button onClick={goBack} className="mb-10 text-sm text-muted hover:text-ink">
+            ← ニュース一覧に戻る
+          </button>
+          <div className="py-24 px-6 text-center bg-white border border-line">
+            <p role={articleStatus === 'error' ? 'alert' : 'status'} className="text-muted">{message}</p>
+          </div>
+        </div>
+      </main>
     );
   }
 
@@ -146,67 +157,61 @@ export default function NewsListPage() {
               ニュース一覧に戻る
             </button>
 
-            {articleLoading ? (
-              <div className="py-24 flex items-center justify-center bg-white border border-line">
-                <p className="font-mono text-xs tracking-[0.3em] uppercase text-muted">Loading…</p>
+            <article className="bg-white border border-line">
+              {/* 記事ヘッダー: 日付・タグは mono ラベル */}
+              <header className="p-6 md:p-10 border-b border-line">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <time className="font-mono text-xs tracking-[0.2em] text-muted">
+                    {new Date(date as string).toLocaleDateString('ja-JP')}
+                  </time>
+                  {tags.map((tag: Tag) => (
+                    <span key={tag.sys.id} className="font-mono text-[11px] tracking-[0.2em] uppercase text-accent">
+                      {tag.name}
+                    </span>
+                  ))}
+                </div>
+                <h1 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-ink leading-tight">
+                  {title as string}
+                </h1>
+              </header>
+
+              {/* メイン画像: 角丸・影なし、罫線で区切る */}
+              <div className="relative w-full h-72 md:h-96 border-b border-line">
+                <Image
+                  src={imageUrl}
+                  alt={title as string}
+                  fill
+                  className="object-cover"
+                />
               </div>
-            ) : (
-              <article className="bg-white border border-line">
-                {/* 記事ヘッダー: 日付・タグは mono ラベル */}
-                <header className="p-6 md:p-10 border-b border-line">
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <time className="font-mono text-xs tracking-[0.2em] text-muted">
-                      {new Date(date as string).toLocaleDateString('ja-JP')}
-                    </time>
-                    {tags.map((tag: Tag) => (
-                      <span key={tag.sys.id} className="font-mono text-[11px] tracking-[0.2em] uppercase text-accent">
-                        {tag.name}
-                      </span>
-                    ))}
+
+              <div className="p-6 md:p-10">
+                {content ? (
+                  <div className="contentful-rich-text">
+                    {documentToReactComponents(content as Document)}
                   </div>
-                  <h1 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-ink leading-tight">
-                    {title as string}
-                  </h1>
-                </header>
-
-                {/* メイン画像: 角丸・影なし、罫線で区切る */}
-                <div className="relative w-full h-72 md:h-96 border-b border-line">
-                  <Image
-                    src={imageUrl}
-                    alt={title as string}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-
-                <div className="p-6 md:p-10">
-                  {content ? (
-                    <div className="contentful-rich-text">
-                      {documentToReactComponents(content as Document)}
-                    </div>
-                  ) : (
-                    <ReactMarkdown
-                      remarkPlugins={[remarkGfm]}
-                      components={{
-                        h1: ({children}) => <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6 mt-8">{children}</h1>,
-                        h2: ({children}) => <h2 className="text-xl md:text-2xl font-bold tracking-tight text-ink mb-4 mt-8">{children}</h2>,
-                        h3: ({children}) => <h3 className="text-lg font-bold text-ink mb-3 mt-6">{children}</h3>,
-                        p: ({children}) => <p className="text-ink/80 mb-4 leading-relaxed">{children}</p>,
-                        ul: ({children}) => <ul className="list-disc pl-6 mb-4 text-ink/80">{children}</ul>,
-                        ol: ({children}) => <ol className="list-decimal pl-6 mb-4 text-ink/80">{children}</ol>,
-                        li: ({children}) => <li className="mb-2">{children}</li>,
-                        a: ({children, href}) => <a href={href} className="text-accent underline underline-offset-2 hover:text-ink transition-colors">{children}</a>,
-                        blockquote: ({children}) => <blockquote className="border-l-2 border-accent pl-4 text-muted my-4">{children}</blockquote>,
-                        code: ({children}) => <code className="bg-paper border border-line px-1.5 py-0.5 text-sm font-mono">{children}</code>,
-                        pre: ({children}) => <pre className="bg-paper border border-line p-4 overflow-x-auto mb-4 text-sm">{children}</pre>,
-                      }}
-                    >
-                      {context as string}
-                    </ReactMarkdown>
-                  )}
-                </div>
-              </article>
-            )}
+                ) : (
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm]}
+                    components={{
+                      h1: ({children}) => <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6 mt-8">{children}</h1>,
+                      h2: ({children}) => <h2 className="text-xl md:text-2xl font-bold tracking-tight text-ink mb-4 mt-8">{children}</h2>,
+                      h3: ({children}) => <h3 className="text-lg font-bold text-ink mb-3 mt-6">{children}</h3>,
+                      p: ({children}) => <p className="text-ink/80 mb-4 leading-relaxed">{children}</p>,
+                      ul: ({children}) => <ul className="list-disc pl-6 mb-4 text-ink/80">{children}</ul>,
+                      ol: ({children}) => <ol className="list-decimal pl-6 mb-4 text-ink/80">{children}</ol>,
+                      li: ({children}) => <li className="mb-2">{children}</li>,
+                      a: ({children, href}) => <a href={href} className="text-accent underline underline-offset-2 hover:text-ink transition-colors">{children}</a>,
+                      blockquote: ({children}) => <blockquote className="border-l-2 border-accent pl-4 text-muted my-4">{children}</blockquote>,
+                      code: ({children}) => <code className="bg-paper border border-line px-1.5 py-0.5 text-sm font-mono">{children}</code>,
+                      pre: ({children}) => <pre className="bg-paper border border-line p-4 overflow-x-auto mb-4 text-sm">{children}</pre>,
+                    }}
+                  >
+                    {context as string}
+                  </ReactMarkdown>
+                )}
+              </div>
+            </article>
           </div>
         </main>
       </div>
@@ -223,7 +228,7 @@ export default function NewsListPage() {
             <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">News</p>
             <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-ink">ニュース</h1>
             <p className="mt-5 text-muted max-w-2xl leading-relaxed">
-              ロボコンプロジェクトの最新情報、活動報告、イベント告知などをお届けします。
+              大会結果、活動報告、イベントのお知らせを掲載しています。
             </p>
           </header>
 
@@ -232,9 +237,13 @@ export default function NewsListPage() {
               <div className="py-24 flex items-center justify-center">
                 <p className="font-mono text-xs tracking-[0.3em] uppercase text-muted">Loading…</p>
               </div>
+            ) : listError ? (
+              <div className="py-24 px-6 text-center bg-white border border-line">
+                <p role="alert" className="text-muted">ニュースを読み込めませんでした。時間をおいて再度お試しください。</p>
+              </div>
             ) : newsList.length === 0 ? (
               <div className="py-24 flex items-center justify-center bg-white border border-line">
-                <p className="font-mono text-xs tracking-[0.3em] uppercase text-muted">No Articles</p>
+                <p className="font-mono text-xs tracking-[0.3em] uppercase text-muted">記事はまだありません。</p>
               </div>
             ) : (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
@@ -266,7 +275,7 @@ export default function NewsListPage() {
                             {String(news.fields.title)}
                           </h3>
                           <div className="mt-8 pt-4 border-t border-line flex items-center justify-between font-mono text-xs tracking-[0.2em] uppercase text-ink">
-                            Read More
+                            記事を読む
                             <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                           </div>
                         </div>

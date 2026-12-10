@@ -30,7 +30,7 @@ export default function SupportersPage() {
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">Supporters</p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink md:text-6xl">ご支援のお願い</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              私たちの活動は、皆様からの温かいご支援によって支えられています。
+              ロボット製作や大会参加に必要な資金・機材のご支援を募っています。
             </p>
           </Reveal>
         </div>
@@ -47,14 +47,13 @@ export default function SupportersPage() {
             <Reveal delay={100}>
               <div className="space-y-6 text-base leading-relaxed text-muted md:text-lg">
                 <p>
-                  長岡技術科学大学ロボコンプロジェクトは、学生の技術力向上と創造性の育成を目指し、NHK学生ロボコンやABUロボコンなどの競技会に挑戦しています。
+                  長岡技術科学大学の学生が、NHK学生ロボコンに向けてロボットを設計・製作しています。
                 </p>
                 <p>
-                  これらの活動を継続・発展させていくためには、資金や機材、場所など、様々な面でのご支援が不可欠です。
-                  私たちの活動にご賛同いただける企業・団体・個人の皆様からのご支援を心よりお待ちしております。
+                  材料・部品の購入費、加工費、大会遠征費に充てる資金と、製作に使う機材・物品のご提供をお願いしています。
                 </p>
                 <p>
-                  ご支援いただくことで、学生たちはより高度なロボット開発に挑戦し、将来のエンジニアとして大きく成長することができます。
+                  企業・団体・個人のいずれもご支援いただけます。支援方法や必要な物品については、お問い合わせください。
                 </p>
               </div>
             </Reveal>
@@ -96,7 +95,7 @@ export default function SupportersPage() {
                     alt={`ご支援企業 ${supporter.name}`}
                     width={160}
                     height={60}
-                    className="max-h-14 w-auto object-contain opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+                    className="max-h-14 w-auto object-contain"
                   />
                 </div>
               ))}
@@ -119,8 +118,7 @@ export default function SupportersPage() {
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">Type 01 — Funding</p>
                 <h3 className="mt-4 text-2xl font-bold text-ink">資金によるご支援</h3>
                 <p className="mt-4 leading-relaxed text-muted">
-                  ロボットの部品購入費、加工費、遠征費など、活動の基盤となる資金をご支援いただく形です。
-                  金額の多寡に関わらず、温かいご支援をお願い申し上げます。
+                  部品購入費、加工費、大会遠征費などに使います。金額や手続きについてはご相談ください。
                 </p>
 
                 {/* 税制優遇情報 */}
@@ -150,7 +148,7 @@ export default function SupportersPage() {
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">Type 02 — In-Kind</p>
                 <h3 className="mt-4 text-2xl font-bold text-ink">物品によるご支援</h3>
                 <p className="mt-4 leading-relaxed text-muted">
-                  モーター、センサー、電子部品、加工工具、PC周辺機器など、ロボット開発に必要な物品・機材をご提供いただく形です。
+                  モーター、センサー、電子部品、加工工具、PC周辺機器などのご提供をお願いしています。必要な仕様や数量についてはご相談ください。
                 </p>
 
                 {/* 物品の具体例 */}
@@ -189,18 +187,16 @@ export default function SupportersPage() {
           <Reveal>
             <SectionHeading no="04" en="INDIVIDUALS" title="個人の皆様へ" />
             <p className="mt-6 max-w-2xl leading-relaxed text-muted">
-              学生の挑戦を応援したい。ものづくりの未来を支えたい。<br />
-              そんな想いを持つ個人の皆様からのご支援も心よりお待ちしております。
+              個人からのご寄付も受け付けています。
             </p>
           </Reveal>
 
           <Reveal delay={100}>
             <div className="mt-10 border border-line bg-white p-8 md:p-12">
               <div className="max-w-3xl">
-                <h3 className="text-2xl font-bold text-ink">温かいご支援をお待ちしています</h3>
+                <h3 className="text-2xl font-bold text-ink">寄付金の使い道</h3>
                 <p className="mt-4 leading-relaxed text-muted">
-                  金額の大小に関わらず、皆様からのご支援が学生たちの大きな励みになります。
-                  いただいたご支援は、ロボット製作の材料費、部品購入費、大会遠征費などに大切に使わせていただきます。
+                  ロボット製作の材料費、部品購入費、大会遠征費に使います。
                 </p>
 
                 {/* 税制優遇情報 */}
@@ -234,7 +230,7 @@ export default function SupportersPage() {
                 </div>
 
                 <p className="mt-6 text-sm text-muted">
-                  ご支援をご検討いただける方は、お気軽にお問い合わせください。
+                  寄付の手続きについては、お問い合わせください。
                 </p>
               </div>
             </div>
@@ -249,8 +245,7 @@ export default function SupportersPage() {
             <div className="cta-panel p-8 md:p-14">
               <SectionHeading no="05" en="CONTACT" title="お問い合わせ" dark />
               <p className="mt-6 max-w-2xl leading-relaxed text-white/70">
-                ご支援に関するご質問や、具体的な支援方法のご相談は、<br />
-                お問い合わせページよりご連絡ください。
+                資金・物品のご支援については、お問い合わせページからご相談ください。
               </p>
               <Link
                 href="/contact"

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import SectionHeading from '@/components/ui/SectionHeading';
@@ -9,23 +9,23 @@ import Reveal from '@/components/ui/Reveal';
 const faqs = [
   {
     question: "プログラミングやロボット製作の未経験者でも大丈夫ですか？",
-    answer: "はい、未経験者も大歓迎です！現在のメンバーも多くが未経験からスタートしています。先輩による講習会や、チーム内でのサポート体制が整っていますので、安心してご参加ください。"
+    answer: "はい。入部前の製作経験は問いません。講習会や班での作業を通じて、設計・加工・プログラミングを学べます。"
   },
   {
     question: "部費はかかりますか？",
-    answer: "年度によって異なります。例として2025年度は10000円です。また、合宿や遠征などの際には別途、実費負担が発生する場合があります。"
+    answer: "部費は年度によって異なり、2025年度は10,000円でした。今年度の金額はお問い合わせください。合宿・遠征には別途費用がかかる場合があります。"
   },
   {
     question: "活動頻度はどのくらいですか？",
-    answer: "大会の時期や班によって異なりますが、基本的には週3〜4回程度活動しています。大会直前は活動日が増えることもありますが、学業との両立ができるよう柔軟に対応しています。"
+    answer: "週3〜4回程度で、班や時期によって異なります。大会前は活動日が増えることがあります。"
   },
   {
     question: "兼部は可能ですか？",
-    answer: "可能です。実際に他のサークルやアルバイトと掛け持ちしているメンバーもいます。ただし、大会前などは忙しくなるため、ご自身でのスケジュール管理が重要になります。"
+    answer: "可能です。他のサークルやアルバイトと掛け持ちしているメンバーもいます。大会前は作業が増えるため、予定の調整が必要です。"
   },
   {
     question: "見学はいつでもできますか？",
-    answer: "はい、見学は随時受け付けています！事前にSNSのDMやメールでご連絡いただければ、活動場所への案内や詳しい説明が可能です。飛び入りも歓迎ですが、活動していない時間帯もあるため事前連絡をおすすめします。"
+    answer: "見学は随時受け付けています。不在の場合があるため、事前にメールかSNSのDMで日時をご相談ください。"
   }
 ];
 
@@ -33,38 +33,37 @@ const faqs = [
 const contestLabels = ['NHK ROBOCON', 'ABU ROBOCON'];
 const teamLabels = ['MECHANICAL', 'CIRCUIT', 'CONTROL', 'MANAGEMENT'];
 
-// 写真スクロールストーリーのステップ定義。
-// 01 の本文は旧「大会への挑戦」セクションのリード文をそのまま使用、02〜05 は写真の一文キャプション
+// NHK学生ロボコン2026の大会写真。
 const storySteps = [
   {
     src: '/assets/robocon2026/field.webp',
     label: '01 — FIELD',
     alt: 'NHK学生ロボコンの競技フィールド全景',
-    text: '私たちの活動の中核は、NHK学生ロボコンと、その先にあるABUアジア・太平洋ロボットコンテストでの優勝です。毎年変わる競技課題に対し、アイデアと技術力で挑戦しています。',
+    caption: '競技フィールド',
   },
   {
     src: '/assets/robocon2026/pit-walk.webp',
     label: '02 — TO THE PIT',
     alt: 'ピットへ向かうメンバーの後ろ姿',
-    text: '大会当日はフィールド脇にピットが設けられ、メンバーは試合の合間も機体の調整を続けます。',
+    caption: 'ピットへ',
   },
   {
     src: '/assets/robocon2026/pit-robots.webp',
     label: '03 — MACHINES',
     alt: 'ピットに並ぶ2台のロボット',
-    text: '機体は機械・回路・制御の各班が分担して設計・製作したものです。駆動系から基板、制御ソフトまですべて学生が作っています。',
+    caption: '出場機体',
   },
   {
     src: '/assets/robocon2026/pilot.webp',
     label: '04 — PILOT',
     alt: 'コントローラを握る操縦者',
-    text: '試合中は操縦担当が機体をコントローラで操作します。自動制御と手動操作を組み合わせて得点を競います。',
+    caption: '操縦席',
   },
   {
     src: '/assets/robocon2026/lineup.webp',
     label: '05 — LINEUP',
     alt: '試合直前、機体の横に整列するチーム',
-    text: '試合開始前、チームは機体とともにフィールドに整列します。写真は NHK学生ロボコン2026 本戦のものです。',
+    caption: '試合前',
   },
 ];
 
@@ -75,158 +74,33 @@ const communityFigures = [
   { fig: 'FIG. 03 — LOCAL EVENT', alt: '地域イベントでの展示' },
 ];
 
-/**
- * 大会への挑戦: 写真スクロールストーリー。
- * - デスクトップ: 高さ 280vh のセクション内に sticky 1画面を置き、
- *   本文側に 20% 高の sentinel を5個並べて IntersectionObserver で現在ステップを検出、
- *   写真スタックをクロスフェード + 2% スケールで切り替える
- * - モバイル / reduced-motion: sticky なしの縦リスト（写真 + mono ラベル + 一文）にフォールバック
- */
+// 大会写真のギャラリー。
 function CompetitionStory({ basePath }: { basePath: string }) {
-  const [activeStep, setActiveStep] = useState(0);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const sentinelRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  // reduced-motion は初期判定で縦リストに切り替える
-  useEffect(() => {
-    if (
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setPrefersReducedMotion(true);
-    }
-  }, []);
-
-  // sentinel がビューポート中央帯（上下 45% を除いた帯）に入ったステップをアクティブにする
-  useEffect(() => {
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = Number((entry.target as HTMLElement).dataset.stepIndex);
-            if (!Number.isNaN(index)) setActiveStep(index);
-          }
-        });
-      },
-      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
-    );
-
-    sentinelRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, [prefersReducedMotion]);
-
-  // 縦リスト表示（モバイル / reduced-motion フォールバック共通）
-  const listView = (
-    <div className="py-20 md:py-28">
+  return (
+    <section className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <Reveal>
-          <SectionHeading no="01" en="COMPETITION" title="大会への挑戦" />
+          <SectionHeading no="01" en="COMPETITION" title="大会の記録" />
+          <p className="mt-6 text-muted">NHK学生ロボコン2026</p>
         </Reveal>
-        <div className="mt-12 space-y-14">
-          {storySteps.map((step, index) => (
-            <Reveal key={step.label} delay={index === 0 ? 0 : 80}>
-              <figure>
-                <div className="spec-frame relative aspect-[4/3]">
-                  <Image
-                    src={basePath + step.src}
-                    alt={step.alt}
-                    fill
-                    sizes="(min-width: 768px) 68rem, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="mt-4">
-                  <span className="font-mono text-xs tracking-[0.25em] uppercase text-accent">{step.label}</span>
-                  <p className="mt-2 text-muted leading-relaxed">{step.text}</p>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-
-  // reduced-motion 環境では全ブレークポイントで縦リストに固定
-  if (prefersReducedMotion) {
-    return <section>{listView}</section>;
-  }
-
-  return (
-    <section>
-      {/* モバイル: 縦リスト */}
-      <div className="md:hidden">{listView}</div>
-
-      {/* デスクトップ: sticky スクロールストーリー */}
-      <div className="hidden md:block relative h-[280vh] bg-ink text-white">
-        {/* ステップ検出用 sentinel（各 20% 高でセクション全長をカバー） */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          {storySteps.map((_, index) => (
-            <div
-              key={index}
-              data-step-index={index}
-              ref={(el) => {
-                sentinelRefs.current[index] = el;
-              }}
-              className="h-1/5"
-            />
-          ))}
-        </div>
-
-        {/* sticky 1画面 */}
-        <div className="sticky top-0 h-screen overflow-hidden blueprint-grid">
-          <div className="h-full max-w-6xl mx-auto px-5 md:px-8 grid grid-cols-[38%_1fr] gap-12 lg:gap-16 items-center">
-            {/* 左: 見出し + ステップインデックス + 現在ステップの一文 */}
-            <div>
-              <SectionHeading no="01" en="COMPETITION" title="大会への挑戦" dark />
-              <ol className="mt-10 space-y-3" aria-hidden="true">
-                {storySteps.map((step, index) => (
-                  <li
-                    key={step.label}
-                    className={`font-mono text-xs tracking-[0.25em] uppercase transition-colors duration-300 ${
-                      index === activeStep ? 'text-accent' : 'text-white/35'
-                    }`}
-                  >
-                    {step.label}
-                  </li>
-                ))}
-              </ol>
-              <div className="relative mt-10 min-h-[12rem]">
-                {storySteps.map((step, index) => (
-                  <p
-                    key={step.label}
-                    aria-hidden={index !== activeStep}
-                    className={`absolute inset-x-0 top-0 leading-relaxed text-white/80 transition-opacity duration-[600ms] ease-out ${
-                      index === activeStep ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  >
-                    {step.text}
-                  </p>
-                ))}
-              </div>
-            </div>
-
-            {/* 右: 写真スタック（アクティブのみ表示、クロスフェード + 2% スケール） */}
-            <div className="spec-frame-light relative h-[62vh] max-h-[680px]">
-              {storySteps.map((step, index) => (
+        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-12">
+          {storySteps.map((step) => (
+            <figure key={step.label}>
+              <div className="spec-frame relative aspect-[4/3]">
                 <Image
-                  key={step.src}
                   src={basePath + step.src}
                   alt={step.alt}
                   fill
-                  sizes="(min-width: 768px) 60vw, 100vw"
-                  aria-hidden={index !== activeStep}
-                  className={`object-cover transition-[opacity,transform] duration-[600ms] ease-out ${
-                    index === activeStep ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]'
-                  }`}
+                  sizes="(min-width: 1152px) 520px, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
                 />
-              ))}
-            </div>
-          </div>
+              </div>
+              <figcaption className="mt-4">
+                <span className="font-mono text-xs tracking-[0.25em] uppercase text-accent">{step.label}</span>
+                <p className="mt-2 text-muted">{step.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -246,22 +120,22 @@ export default function ActivitiesPage() {
   const teams = [
     {
       name: '機械班',
-      description: 'ロボットの"身体"を作るエキスパート。3DCADによる設計から、工作機械を駆使した部品製作まで、アイデアを物理的な形にする役割を担います。',
+      description: '3DCADでの機体設計、工作機械での部品加工、組み立てを担当します。',
       imageUrl: basePath + "/assets/home/hero.webp"
     },
     {
       name: '回路班',
-      description: 'ロボットの"神経"を司る電子回路のプロフェッショナル。モータードライバやセンサー基板の設計・製作を行い、ロボットに命を吹き込みます。',
+      description: 'モータードライバやセンサー基板など、機体に載せる電子回路を設計・製作します。',
       imageUrl: basePath + "/assets/home/denshi.png"
     },
     {
       name: '制御班',
-      description: 'ロボットの"頭脳"を開発するプログラマー集団。マイコンのプログラミングやAIによる画像認識など、ソフトウェアでロボットの動きを制御します。',
+      description: 'マイコンのプログラミングや画像認識など、ロボットを動かすソフトウェアを開発します。',
       imageUrl: basePath + "/assets/home/seigyo.png"
     },
     {
       name: '運営班',
-      description: 'プロジェクト全体を支える縁の下の力持ち。スポンサー渉外、広報活動、会計管理など、円滑なプロジェクト運営に不可欠な役割を担います。',
+      description: 'スポンサー対応、広報、会計などを担当します。',
       imageUrl: basePath + "/assets/home/syougaikatsudou.png"
     }
   ];
@@ -269,13 +143,13 @@ export default function ActivitiesPage() {
   const contests = [
     {
       name: 'NHK学生ロボコン',
-      description: 'NHKが主催する、全国の大学が参加するロボットコンテストです。毎年異なる競技課題が設定され、学生たちの独創的なアイデアと技術力が試されます。この大会で優勝したチームが、日本代表としてABUロボコンへの出場権を得ます。',
+      description: '全国の大学が参加するロボットコンテストです。毎年発表される競技課題に合わせて機体を製作します。',
       imageUrl: basePath + "/assets/home/nhk.png",
       alt: "NHK学生ロボコン ロゴ",
     },
     {
       name: 'ABUロボコン',
-      description: 'アジア・太平洋地域の放送局が共同で制作する国際的なロボットコンテストです。各国の国内大会を勝ち抜いた代表チームが一堂に会し、技術力とアイデアを競い合います。私たちにとって、世界一を目指すための最高の舞台です。',
+      description: 'アジア・太平洋地域の代表チームが出場する国際大会です。NHK学生ロボコンで優勝し、日本代表として出場することを目指しています。',
       imageUrl: basePath + "/assets/home/abu.png",
       alt: "ABUロボコン ロゴ",
     }
@@ -296,25 +170,24 @@ export default function ActivitiesPage() {
               <p className="font-mono text-xs tracking-[0.25em] uppercase text-accent">Activities</p>
               <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight text-ink">活動内容</h1>
               <p className="mt-6 text-lg text-muted max-w-2xl leading-relaxed">
-                私たちの活動のフィールドは、ロボットコンテストだけではありません。<br/>
-                技術を研鑽し、地域と繋がり、未来を創造する様々な活動を行っています。
+                NHK学生ロボコンに向けた機体製作を中心に、地域イベントでの展示や地元企業との交流を行っています。
               </p>
             </Reveal>
           </div>
         </header>
 
-        {/* 大会への挑戦: 写真スクロールストーリー */}
+        {/* 大会写真 */}
         <CompetitionStory basePath={basePath} />
 
         {/* 地域との繋がり */}
         <section className="py-20 md:py-28 border-t border-line">
           <div className="max-w-6xl mx-auto px-5 md:px-8">
             <Reveal>
-              <SectionHeading no="02" en="COMMUNITY" title="地域との繋がり" />
+              <SectionHeading no="02" en="COMMUNITY" title="地域交流" />
             </Reveal>
             <Reveal delay={100}>
               <p className="mt-10 max-w-3xl text-lg leading-relaxed text-muted">
-                私たちは、ものづくりの楽しさを地域社会と分かち合う活動にも力を入れています。地元の企業との交流会を通じて技術的な知見を深めたり、幼稚園の卒園行事に参加して、子どもたちにロボットに触れる機会を提供したりしています。
+                地元企業との交流会や、地域イベントでのロボット展示に参加しています。幼稚園の卒園行事では、子どもたちにロボットを体験してもらいました。
               </p>
             </Reveal>
             <div className="mt-12 grid md:grid-cols-3 gap-5 md:gap-6">
